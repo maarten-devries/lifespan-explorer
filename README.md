@@ -14,14 +14,14 @@ To make a single offline file, run `python3 pack.py`. Open the resulting `Mouse 
 
 ## Compare runs
 
-- **Mice** — choose an intervention, use the checklist icon to overlay runs, and toggle male and female curves together or in separate panels. Treatment starts are marked on the chart.
+- **Mice** — choose an intervention, then select a start age and dose above the chart. Only tested combinations appear. If a dose is available at several ages, switching ages keeps it selected where possible. Use the checklist icon to overlay schedules within or across interventions. Toggle male and female curves together or in separate panels. Treatment starts are marked on the chart.
 - **Worms** — choose a compound or mutant. Select a strain and dose, or use **All doses** to plot the available concentrations for that strain.
-- **Effect size** — sort by change in median lifespan in days or percent. Each value uses that run's own control. When both mouse sexes are displayed, the ranking selector chooses which sex to sort by.
+- **Effect size** — sort by change in median lifespan in days or percent. Each row ranks the displayed schedule against its own control. With multiple schedules selected, the row shows the most recently selected active schedule or the first remaining schedule. When both mouse sexes are displayed, the ranking selector chooses which sex to sort by.
 - **Body weight** — use the six-month weight filter where available. Figure 3 compares pooled male outcomes for 14 single compounds. Non-ITP runs include feeding conditions and group weight plots where available.
 
 ## Interpret the curves
 
-The mouse view includes 93 ITP schedules and eight other interventions. The worm view contains 249 CITP comparisons and nine additional comparisons, grouped in the picker by intervention and species.
+The mouse picker groups 101 schedules into 68 interventions. The 93 ITP schedules appear under 62 interventions. Combination therapies have their own rows. The worm view contains 249 CITP comparisons and nine additional comparisons, grouped in the picker by intervention and species.
 
 Matching control labels indicate shared controls within a comparison. Different cohorts, sites, sexes, strains and start ages can have different baselines. The median is the first time survival reaches 50% or below, unless a study reports the median directly. Approximate readings from published figures are marked with ≈. The rankings are descriptive and do not account for uncertainty or differences between study designs.
 

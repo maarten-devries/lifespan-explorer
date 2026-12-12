@@ -34,10 +34,9 @@ input:focus-visible,select:focus-visible,button:focus-visible {outline:2px solid
   margin-left:-.055em;
 }
 .runhead em {color:inherit;font-style:normal}
-.runhead label {font-weight:600}
-.runhead button,.runhead select {border-color:var(--ink);background:none;font-weight:600}
+.runhead button {border-color:var(--ink);background:none;font-weight:600}
 .runhead #species [aria-pressed=true] {background:var(--ink);color:white}
-.runhead label,.runhead #species {margin-bottom:4px}
+.runhead #species {margin-bottom:4px}
 .runlayout {border:none;gap:24px}
 #picker:not(.editing) {padding-right:18px}
 #picker .searchBar {padding-top:12px}
@@ -79,21 +78,16 @@ input:focus-visible,select:focus-visible,button:focus-visible {outline:2px solid
 @media(max-width:1080px) {
   .runhead {gap:10px}
   .runhead h1 {font-size:44px}
-  .runhead label {font-size:13px}
   #species {margin-left:0}
-  .runhead select {max-width:220px}
 }
 @media(max-width:920px) {
   #runlist {height:auto}
-  .runhead label {width:100%}
-  .runhead select {max-width:60vw}
   #species {margin-right:0;margin-left:auto}
 }
 @media(max-width:670px) {
   .runhead h1 {font-size:clamp(26px,7.7vw,42px)}
   #species button {padding:5px;font-size:12px}
   .runhead {gap:9px}
-  .runhead select {margin-left:3px;padding:5px 3px}
   #readings td {font-size:13px}
   .runscale {gap:6px 12px;flex-wrap:wrap}
   .runscale strong {font-size:15px}

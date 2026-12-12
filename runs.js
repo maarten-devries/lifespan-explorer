@@ -1,32 +1,66 @@
 // One selectable schedule can have two independently measured survival curves.
 const runs = (() => {
  const palette=['var(--t)','#19668b','#26805a','#864790','#b4780c','#3844a1','#ac3760','#127e80']
- const mouseExamples=[
-  ['Acarbose + rapamycin',['2017-RaAc_9','2017-RaAc_16']],
-  ['Semaglutide & rapamycin',['sema','2015-rapa_hi_continuous']],
-  ['Three acarbose doses',['2013-ACA_lo','2013-ACA_mid','2013-ACA_hi']],
-  ['Dietary restriction & fasting',['dr20','dr40','dr1D','dr2D']],
-  ['Caloric restriction · 20% & 40%',['dr20','dr40']],
-  ['Snell dwarf & caloric restriction',['snell','dr20','dr40']]
- ]
- const wormExamples=[
-  ['Rapamycin & acarbose',['rapamycin-50-N2_PD1073','acarbose-500-N2_PD1073']],
-  ['Metformin across strains',['metformin-50000-N2_PD1073','metformin-50000-MY16','metformin-50000-JU775']],
-  ['Metformin across species',['metformin-50000-N2_PD1073','metformin-50000-AF16','metformin-50000-JU1630']],
-  ['daf-2, rsks-1 & double mutant',['daf2','rsks1','double']],
-  ['Two age-1 alleles',['mg44','hx546']],
-  ['Top five CITP gains',[...comparisons.worms].sort((a,b)=>b.pair[1].m/b.pair[0].m-a.pair[1].m/a.pair[0].m).slice(0,5).map(w=>w.id)],
-  ['Four mutant strains · Morrow et al.',['hx546','clk1','nhr49','eat2']],
-  ['Metformin · both doses',['metformin-50000-N2_PD1073','metformin-70000-N2_PD1073']]
- ]
+ const initialMouse='2017-RaAc_9'
+ const featured=[initialMouse,'sema','2015-rapa_hi_continuous','snell','dr20','il','swim']
  const snellSource='https://pmc.ncbi.nlm.nih.gov/articles/PMC34422/#F1'
  const seriesName=s=>s==='p'?'Pooled':s==='w'?'Worms':sexLabel(s)
  let wormSort='gain',wormType='all',mouseSort='featured',rankSex='m'
  const sortOptions=`<option value="gain">Median gain % ↓</option><option value="gainAsc">Median gain % ↑</option><option value="days">Days gained ↓</option><option value="daysAsc">Days gained ↑</option><option value="name">Name A–Z</option>`
  const source=r=>r.worm?.author?r.worm.genetic?'Mutant':'Drug':r.worm?'CITP':r.itp?'ITP':'Non-ITP'
  const states=new Map()
- // One compound per species in the picker. Curves retain their original arm and vehicle IDs.
- const variants=new Map()
+ // Group for display only. Each tested schedule keeps its original arms and controls.
+ const variants=new Map(),preferredSchedule=new Map()
+ const mouseTitle=r=>r.groupTitle||r.title
+ function register(r,key){
+  r.family=key
+  if(!variants.has(key))variants.set(key,[])
+  variants.get(key).push(r)
+ }
+ function mouseGroups(items){
+  for(const r of items.values()){
+   if(r.itp){
+    const arm=Object.values(r.arms)[0]
+    const regimen=r.title.match(/^(Rapamycin|Fisetin) \((.+)\)$/)
+    r.groupTitle=regimen?.[1]||r.title
+    r.start=arm.start
+    r.dose=(isMix(arm)?'1000 + 14.7':arm.dose)+' ppm'
+    r.cohort=arm.year
+    r.regimen=regimen?.[2]||''
+   }else if(r.src==='dr'){
+    const fasting=r.id.endsWith('D')
+    r.groupTitle=fasting?'Intermittent fasting':'Caloric restriction'
+    r.start=6
+    r.dose=fasting?r.id[2]+' day'+(r.id==='dr1D'?'':'s')+'/week':r.id.slice(2)+'%'
+    r.cohort=2024
+   }else continue
+   register(r,'mouse/'+r.groupTitle)
+  }
+  for(const [key,rows] of variants){
+   if(!key.startsWith('mouse/'))continue
+   rows.sort((a,b)=>a.start-b.start||parseFloat(a.dose)-parseFloat(b.dose)||a.cohort-b.cohort||
+    (a.regimen||'').localeCompare(b.regimen||''))
+   const first=rows.find(r=>featured.includes(r.id))||rows[0]
+   preferredSchedule.set(key,first.id)
+  }
+ }
+ function mouseRows(rows){
+  const groups=new Map()
+  for(const r of rows){
+   const key=r.family||r.id
+   if(!groups.has(key))groups.set(key,[])
+   groups.get(key).push(r)
+  }
+  return [...groups.values()].map(matches=>{
+   if(matches.length===1)return matches[0]
+   const active=matches.filter(r=>chosen.has(r.id))
+   const visibleSex=mode.length===1?mode:rankSex
+   const eligible=matches.filter(r=>r.arms[visibleSex])
+   const pool=active.length?active:eligible.length?eligible:matches
+   return pool.find(r=>preferredSchedule.get(r.family)===r.id)||seriesFor(pool[0]).find(r=>pool.includes(r))
+  })
+ }
+
  const concentration=r=>parseFloat(r.worm.dose)*(r.worm.dose.endsWith(' mM')?1000:1)
  const preferred=s=>/^(N2|AF16|JU1630)/.test(s)?0:1
  const variantOrder=(a,b)=>preferred(a.worm.strain)-preferred(b.worm.strain)||
@@ -50,17 +84,16 @@ const runs = (() => {
   const m=new Set(rows.map(x=>x.worm.strain)).size
   return [n+' dose'+(n===1?'':'s'),m+' strain'+(m===1?'':'s')].join(' · ')
  }
- let worm=false, multi=false, presets=mouseExamples, chosen=new Map()
+ let worm=false, multi=false, chosen=new Map()
  function changeModel(next){
   if(next===worm)return
   states.set(worm,{chosen,mode,quart,controls,align,query,scope,multi})
   worm=next
-  presets=worm?wormExamples:mouseExamples
   const state=states.get(worm)
   if(state)({chosen,mode,quart,controls,align,query,scope,multi}=state)
   else {
    chosen=new Map()
-   add(worm?'double':presets[0][1][0])
+   add(worm?'double':initialMouse)
    mode='both';quart=0;controls=true;align=false;query='';scope=worm?'C. elegans':'all';multi=false
   }
   age=null
@@ -73,11 +106,7 @@ const runs = (() => {
    items.set(w.id,{id:w.id,title:w.title,info,src:w.group,worm:w,link:'https://doi.org/'+w.source,
     arms:{w:{full:w.pair,q:[],control:w.ctrl+' control'}}})
   }
-  for(const r of items.values()){
-   r.family=r.worm.species+'/'+r.title
-   if(!variants.has(r.family))variants.set(r.family,[])
-   variants.get(r.family).push(r)
-  }
+  for(const r of items.values())register(r,r.worm.species+'/'+r.title)
   variants.forEach(group=>group.sort(variantOrder))
   for(const w of wormStudies.rows){
    const info=[w.species,w.author,w.id==='azt'?'N2 · 50 μM':w.figure].join(' · ')
@@ -98,9 +127,10 @@ const runs = (() => {
    if(!items.has(id))items.set(id,{id,title:title.replace('calorie restriction','caloric restriction'),info:year+' · '+strain+' · '+start,arms:{},src,link:studyURL[src]})
    items.get(id).arms[sex[0].toLowerCase()]={code,control,full:external[code].pair,q:comparisons.cr[id]||[]}
   }
-  const pin=[...presets[0][1],...presets[1][1],'snell','dr20','dr40','il','swim',...wormExamples[0][1],'metformin-50000-N2_PD1073','thioflavin_t-50-N2']
+  mouseGroups(items)
+  const pin=[...featured,'rapamycin-50-N2_PD1073','acarbose-500-N2_PD1073','metformin-50000-N2_PD1073','thioflavin_t-50-N2']
   const rank=r=>pin.includes(r.id)?pin.indexOf(r.id):100
-  return new Map([...items].sort(([,a],[,b])=>rank(a)-rank(b)||a.title.localeCompare(b.title)||a.info.localeCompare(b.info)))
+  return new Map([...items].sort(([,a],[,b])=>rank(a)-rank(b)||mouseTitle(a).localeCompare(mouseTitle(b))||a.info.localeCompare(b.info)))
  }
  function add(id){
   let n=0
@@ -108,20 +138,14 @@ const runs = (() => {
   chosen.set(id,n)
  }
  const color=n=>palette[n]||'hsl('+Math.round(n*137.51%360)+' 55% 37%)'
- function preset(i){
-  chosen.clear()
-  presets[i][1].forEach(add)
-  align=!worm&&i===1; quart=0; mode=!worm&&[1,3,4].includes(i)?'f':'both'; controls=true; query=''; scope=worm&&presets[i][1].every(id=>catalog.get(id).worm.species==='C. elegans')?'C. elegans':'all'; age=null
- }
  const sexIcons=[['m','Male','<circle cx="10" cy="14" r="6.5"/><path d="M14.6 9.4 21 3m-7 0h7v7"/>'],
   ['f','Female','<circle cx="12" cy="8.5" r="6.3"/><path d="M12 15v7m-4-3.6h8"/>']]
  function mount(page=worm?'worms':'runs'){
-  if(!catalog){catalog=schedules();add(mouseExamples[0][1][0])}
+  if(!catalog){catalog=schedules();add(initialMouse)}
   changeModel(page==='worms')
   main.innerHTML=`<div class="runpage ${worm?'worms':'mice'}">
    <div class="runhead"><h1>${worm?'Worm':'Mouse'} <em>lifespan</em></h1>
     <div id="species" role="group" aria-label="Model organism"><button aria-pressed="${!worm}" id="mouseView">Mice</button><button aria-pressed="${worm}" id="wormView">Worms</button></div>
-    <label>Load example <select id="examples"><option value="">Choose a comparison…</option>${presets.map(([t],i)=>`<option value="${i}">${t}</option>`).join('')}</select></label>
    </div>
    <div class="runlayout">
     <aside id="picker">
@@ -144,7 +168,7 @@ const runs = (() => {
        <label id="splitChoice"><input type="checkbox" id="splitPanels">Split panels</label></div>
       <label>6-month weight <select id="runWeight"><option value="0">All mice</option>${names.map((t,i)=>`<option value="${i+1}">Q${i+1} · ${t}</option>`).join('')}</select></label>
      </div>
-     ${worm?'<div id="dosePanel"></div>':''}
+     <div id="dosePanel"></div>
      <div class="runbar runscale"><strong>Survival</strong><span id="sexKey"></span><label class="controlKey"><input type="checkbox" id="withControl"> Controls</label></div>
      <div id="runGraph"></div>
      <label id="alignLabel" hidden><input type="checkbox" id="alignStart"> Compare females alive at day 600</label>
@@ -164,6 +188,7 @@ const runs = (() => {
    $('#wormSort').value=wormSort
    $('#wormSort').onchange=e=>{wormSort=e.target.value;list()}
   }else{
+   $('#dosePanel').onclick=changeSchedule
    $('#seeAgents').onclick=()=>{
     $('#picker').classList.remove('editing')
     $('#agentsFigure').scrollIntoView()
@@ -184,10 +209,6 @@ const runs = (() => {
   }
   $('#runSearch').value=query
   $('#sourceFilter').value=scope
-  $('#examples').onchange=e=>{
-   if(e.target.value==='')return
-   multi=true; if(worm)wormType='all'; preset(+e.target.value); mount()
-  }
   $('#clearRuns').onclick=()=>{chosen.clear();age=null;if(!worm||scope==='selected')scope=worm?'C. elegans':'all';query='';$('#sourceFilter').value=scope;$('#runSearch').value='';refresh()}
   $('#readings').onclick=e=>{
    const id=e.target.dataset.drop
@@ -207,9 +228,10 @@ const runs = (() => {
   $('#withControl').onchange=e=>{controls=e.target.checked;refresh()}
   $('#runlist').onchange=e=>{
    const id=e.target.value
+   const run=catalog.get(id)
+   if(!worm&&run.family&&!chosen.has(id))preferredSchedule.set(run.family,id)
    if(!multi){
     chosen.clear();add(id)
-    const run=catalog.get(id)
     if(!worm){
      if(!Object.values(run.arms)[0].q.length)quart=0
      if(run.arms.p||mode.length===1&&!run.arms[mode])mode='both'
@@ -217,10 +239,8 @@ const runs = (() => {
     if($('#picker').classList.contains('editing'))$('#finishRuns').click()
    }else if(chosen.has(id))seriesFor(catalog.get(id)).forEach(r=>chosen.delete(r.id))
    else add(id)
-   if(worm){refresh();return}
-   if(scope==='selected'||!multi&&!worm&&/^(gain|days)/.test(mouseSort))list()
-   else styleList()
-   paint()
+   if(worm||scope==='selected'||!multi||seriesFor(run).length>1)refresh()
+   else {styleList();paint()}
   }
   $('#editRuns').onclick=()=>{$('#picker').classList.add('editing');$('#runSearch').focus()}
   $('#finishRuns').onclick=()=>{$('#picker').classList.remove('editing');$('#editRuns').focus()}
@@ -236,6 +256,102 @@ const runs = (() => {
   $('#multiRuns').title=multi?'Switch to single selection':'Select multiple runs'
   $('#multiRuns').setAttribute('aria-pressed',multi)
   $('#clearRuns').hidden=!multi
+ }
+ function mouseDescription(run,ranked){
+  const rows=seriesFor(run)
+  const count=key=>new Set(rows.map(r=>r[key])).size
+  const active=rows.filter(r=>chosen.has(r.id))
+  if(ranked||query.trim()||active.length===1){
+   const extra=run.regimen?' · '+run.regimen:''
+   return source(run)+' · '+(run.itp?run.info+extra:run.dose+' · '+run.info)
+  }
+  if(active.length>1)return source(run)+' · '+active.length+' of '+rows.length+' schedules selected'
+  const labels=[source(run)]
+  if(count('dose')>1)labels.push(count('dose')+(run.itp?' doses':' levels'))
+  else labels.push(run.dose)
+  if(count('start')>1)labels.push(count('start')+' start ages')
+  else labels.push('start '+run.start+' mo')
+  if(count('dose')===1&&count('start')===1)labels.push(rows.length+' schedules')
+  return labels.join(' · ')
+ }
+ function changeSchedule(e){
+  const btn=e.target.closest('[data-schedule]')
+  if(!btn)return
+  const r=catalog.get(btn.dataset.schedule)
+  if(query.trim()&&!matchesSearch(r,query.trim().split(/\s+/).map(norm))){
+   query='';$('#runSearch').value=''
+  }
+  if(multi&&chosen.has(r.id)){
+   chosen.delete(r.id)
+  }else{
+   if(!multi){
+    chosen.clear()
+    if(mode.length===1&&!r.arms[mode])mode='both'
+   }
+   preferredSchedule.set(r.family,r.id)
+   add(r.id)
+  }
+  refresh()
+  const selectedRow=$('#runlist input:checked')
+  if(!multi&&selectedRow){
+   const list=$('#runlist'),label=selectedRow.parentElement
+   const box=list.getBoundingClientRect(),row=label.getBoundingClientRect()
+   if(row.top<box.top||row.bottom>box.bottom)list.scrollTop+=row.top-box.top
+  }
+  const target=$('#dosePanel').querySelector(`[data-schedule="${r.id}"][data-field="${btn.dataset.field}"]`)
+  if(target)target.focus({preventScroll:true})
+ }
+ function mousePanel(selected){
+  const panel=$('#dosePanel')
+  const groups=mouseRows(selected).filter(r=>seriesFor(r).length>1)
+  panel.innerHTML=groups.map(current=>{
+   const rows=seriesFor(current)
+   const options=(field,label,choices,text)=>{
+    const buttons=choices.map(r=>{
+     const on=chosen.has(r.id)
+     return `<button data-field="${field}" data-schedule="${r.id}" aria-pressed="${on}" style="--series:${on?color(chosen.get(r.id)):'var(--ink)'}">${text(r)}</button>`
+    }).join('')
+    return `<div class="scheduleOptions" role="group" aria-label="${label}"><span>${label}</span>${buttons}</div>`
+   }
+   const unique=(all,key)=>[...new Set(all.map(r=>r[key]))]
+   const starts=unique(rows,'start')
+   const doseLabel=current.itp?'Dose':current.id.endsWith('D')?'Fast':'Restriction'
+   let controls=''
+   if(multi){
+    controls=options('schedule','Compare',rows,r=>{
+     const info=[]
+     if(unique(rows,'dose').length>1)info.push(r.dose)
+     if(starts.length>1)info.push('Start '+r.start+' mo')
+     if(r.regimen)info.push(r.regimen)
+     if(unique(rows,'cohort').length>1)info.push(r.cohort)
+     return info.join(' · ')
+    })
+   }else{
+    // Keep the same dose across start ages when the paper tested it.
+    const atStart=rows.filter(r=>r.start===current.start)
+    const atDose=atStart.filter(r=>r.dose===current.dose)
+    if(starts.length>1){
+     const choices=starts.map(start=>{
+      const available=rows.filter(r=>r.start===start)
+      return start===current.start?current:available.find(r=>r.dose===current.dose)||available[0]
+     })
+     controls+=options('start','Start',choices,r=>r.start+' mo')
+    }
+    if(unique(rows,'dose').length>1){
+     const choices=unique(atStart,'dose').map(dose=>dose===current.dose?current:atStart.find(r=>r.dose===dose))
+     controls+=options('dose',doseLabel,choices,r=>r.dose)
+    }
+    if(atDose.length>1){
+     const regimen=unique(atDose,'regimen').length>1
+     controls+=options('study',regimen?'Schedule':'Cohort',atDose,r=>regimen?r.regimen:r.cohort)
+    }
+   }
+   const fixed=[]
+   if(unique(rows,'dose').length===1)fixed.push(current.dose)
+   if(starts.length===1)fixed.push('start '+current.start+' mo')
+   if(!multi||unique(rows,'cohort').length===1)fixed.push((current.itp?'ITP ':'')+current.cohort)
+   return `<section class="scheduleSet" aria-label="${current.groupTitle}"><div class="scheduleName"><strong>${current.groupTitle}</strong><small>${fixed.join(' · ')}</small></div>${controls}</section>`
+  }).join('')
  }
  function changeStrain(e){
   const current=catalog.get(e.target.dataset.strain)
@@ -295,16 +411,19 @@ const runs = (() => {
   $('#runlist').scrollTop=y
   paint()
  }
+ function matchesSearch(r,words){
+   const text=norm([mouseTitle(r),r.title,r.dose||'',r.info,r.id,r.itp?'ITP UM-HET3':r.worm?r.worm.author?(r.worm.genetic?'mutation genetic ':'compound drug '):'CITP':r.id==='snell'?'Flurkey Pou1f1 genetic':descriptions[r.src][0],r.id==='dr20'||r.id==='dr40'?'calorie restriction CR dietary restriction':''].join(' '))
+   return words.every(w=>text.includes(w))
+ }
  function list(){
   const words=query.trim().toLowerCase().split(/\s+/).map(norm)
   let items=[...catalog.values()].filter(r=>{
    if(!!r.worm!==worm||worm&&scope.startsWith('C.')&&scope!==r.worm.species)return false
    if(worm&&(wormType==='mutant'&&!r.worm.genetic||wormType==='drug'&&r.worm.genetic||wormType==='citp'&&r.worm.author||wormType==='library'&&!r.worm.library))return false
    if(scope==='selected'&&!chosen.has(r.id)||scope==='other'&&r.itp||scope==='itp'&&!r.itp)return false
-   const text=norm([r.title,r.info,r.id,r.itp?'ITP UM-HET3':r.worm?r.worm.author?(r.worm.genetic?'mutation genetic ':'compound drug '):'CITP':r.id==='snell'?'Flurkey Pou1f1 genetic':descriptions[r.src][0],r.id==='dr20'||r.id==='dr40'?'calorie restriction CR dietary restriction':''].join(' '))
-   return words.every(w=>text.includes(w))
+   return matchesSearch(r,words)
   })
-  if(worm)items=distinctDrugs(items)
+  items=worm?distinctDrugs(items):mouseRows(items)
   const sort=worm?wormSort:mouseSort
   const ranked=/^(gain|days)/.test(sort), days=sort.startsWith('days')
   const sexKey=worm?'w':mode.length===1?mode:rankSex
@@ -314,10 +433,10 @@ const runs = (() => {
    $('#rankSex').disabled=mode.length===1
    $('#rankSex').value=sexKey
    $('#sortBasis').hidden=!ranked
-   $('#sortBasis').textContent='Median change vs own control · '+(group?'weight Q'+group:'full study arms')+'. Missing results last.'
+   $('#sortBasis').textContent='Displayed schedule vs. its control · '+(group?'weight Q'+group:'full study arms')+'. Missing results last.'
   }
   const scores=new Map()
-  if(sort==='name')items.sort((a,b)=>a.title.localeCompare(b.title))
+  if(sort==='name')items.sort((a,b)=>mouseTitle(a).localeCompare(mouseTitle(b)))
   if(ranked||worm){
    for(const r of items){
     const arm=r.arms[sexKey]
@@ -336,12 +455,14 @@ const runs = (() => {
    })
   }
   $('#runlist').scrollTop=0
-  $('#totalRuns').textContent=items.length+' run'+(items.length===1?'':'s')
+  $('#totalRuns').textContent=items.length+(worm?' run':' intervention')+(items.length===1?'':'s')
   $('#runlist').innerHTML=items.map(r=>{
    const sex=r.worm?'':r.arms.p?'Sexes pooled':r.arms.f&&r.arms.m?'':r.arms.f?'Female only':'Male only'
-   const byline=r.family?describeGroup(r):r.worm?.author?r.worm.pair[0].approx?'Figure trace'+(r.id==='azt'?' · reported medians':''):'Individual records':r.arms.p?'Flurkey et al. · Fig. 1':r.itp?'':descriptions[r.src][0].split(' · ')[0]
-   return `<label><input type="${multi?'checkbox':'radio'}" name="run" value="${r.id}"><span>${worm||ranked?`<b class="effectSize">${scores.get(r)?.label??'—'}</b>`:''}<strong>${r.title}</strong>
-    <small>${source(r)} · ${r.info}</small>${sex||!r.itp?`<small class="sourceName">${[byline,sex].filter(Boolean).join(' · ')}</small>`:''}</span></label>`
+   const byline=r.worm&&r.family?describeGroup(r):r.worm?.author?r.worm.pair[0].approx?'Figure trace'+(r.id==='azt'?' · reported medians':''):'Individual records':r.arms.p?'Flurkey et al. · Fig. 1':r.itp?'':descriptions[r.src][0].split(' · ')[0]
+   const grouped=!worm&&seriesFor(r).length>1
+   const detail=grouped?mouseDescription(r,ranked):source(r)+' · '+r.info
+   return `<label><input type="${multi?'checkbox':'radio'}" name="run" value="${r.id}"><span>${worm||ranked?`<b class="effectSize">${scores.get(r)?.label??'—'}</b>`:''}<strong>${mouseTitle(r)}</strong>
+    <small>${detail}</small>${sex&&(!grouped||ranked)||!r.itp?`<small class="sourceName">${[byline,sex].filter(Boolean).join(' · ')}</small>`:''}</span></label>`
   }).join('')||'<p>No matching runs</p>'
   styleList()
  }
@@ -394,6 +515,7 @@ const runs = (() => {
   $('#sexKey').innerHTML=mode==='both'?'<span>Male</span><span>Female</span>':mode==='split'?'':sexLabel(mode)+' mice'
   // Exact day-600 risk sets are available for six ITP schedules with late starts.
   const selected=[...chosen.keys()].map(k=>catalog.get(k))
+  if(!worm)mousePanel(selected)
   const eligible=mode==='f'&&!quart&&chosen.has('sema')&&chosen.size>1&&selected.every(r=>
    r.id==='sema'||(r.itp&&r.arms.f?.start===20&&external.itp[r.arms.f.code]))
   const aligned=align&&eligible

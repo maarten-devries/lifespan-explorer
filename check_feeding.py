@@ -10,8 +10,11 @@ with sync_playwright() as p:
  t.on('pageerror',lambda err:errors.append(str(err)))
  t.goto(url)
  t.select_option('#sourceFilter','other')
- for i in range(8):
-  t.locator('#runlist label').nth(i).click()
+ for key in ['sema','snell','il','swim','dr20','dr40','dr1D','dr2D']:
+  if key in ['dr40','dr2D']:
+   t.click(f'[data-schedule="{key}"]')
+  else:
+   t.locator(f'label:has(input[value="{key}"])').click()
   txt=t.inner_text('#feedingContext')
   assert txt and 'undefined' not in txt
   if 'Dwarf' in txt: continue
