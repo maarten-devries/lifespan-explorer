@@ -1,0 +1,65 @@
+# Lifespan Explorer
+
+Compare mouse and worm survival curves against their study controls. The explorer runs locally in a browser. All plotted data are included, with no server, account or API key required.
+
+![Mouse survival curves for acarbose plus rapamycin, with the intervention list sorted by female median lifespan gain](docs/explorer.png)
+
+## Open the explorer
+
+Download the [repository ZIP](https://github.com/maarten-devries/lifespan-explorer/archive/refs/heads/main.zip), extract it and open **index.html** in a modern browser. Keep the JavaScript and CSS files in the same folder.
+
+To make a single offline file, run `python3 pack.py`. Open the resulting `Mouse lifespan.html` to access both organisms. Following links to publications requires internet access.
+
+## Compare runs
+
+- **Mice** — choose an intervention, use the checklist icon to overlay runs, and toggle male and female curves together or in separate panels. Treatment starts are marked on the chart.
+- **Worms** — choose a compound or mutant. Select a strain and dose, or use **All doses** to plot the available concentrations for that strain.
+- **Effect size** — sort by change in median lifespan in days or percent. Each value uses that run's own control. When both mouse sexes are displayed, the ranking selector chooses which sex to sort by.
+- **Body weight** — use the six-month weight filter where available. Figure 3 compares pooled male outcomes for 14 single compounds. Non-ITP runs include feeding conditions and group weight plots where available.
+
+## Interpret the curves
+
+The mouse view includes 93 ITP schedules and eight other interventions. The worm view contains 249 CITP comparisons and nine additional comparisons, grouped in the picker by intervention and species.
+
+Matching control labels indicate shared controls within a comparison. Different cohorts, sites, sexes, strains and start ages can have different baselines. The median is the first time survival reaches 50% or below, unless a study reports the median directly. Approximate readings from published figures are marked with ≈. The rankings are descriptive and do not account for uncertainty or differences between study designs.
+
+Weight groups compare animals at similar relative weights within their study arms. They cannot establish how an individual animal would have fared on another treatment. ITP mice had free access to food. Body weight alone cannot establish whether an intervention would also work under restricted feeding.
+
+## Sources and rebuilding
+
+The checked-in JavaScript data files contain derived curves and summary statistics. The original workbooks, animal-level source archives and journal figures are excluded. Study links and figure references are included in the explorer and preparation scripts.
+
+| Script | Coverage and sources |
+| --- | --- |
+| `build.py` | [NIA Interventions Testing Program](https://www.nia.nih.gov/research/dab/interventions-testing-program-itp), [Bouvet and Partridge analysis](https://github.com/QuantCell/body-weight-geroprotector-efficacy/tree/97a655660de7aaf6a25e3f5e7e3802d20762fe19), [2022 endpoints](https://pmc.ncbi.nlm.nih.gov/articles/PMC13356140/) |
+| `outside.py` | [Semaglutide](https://www.nature.com/articles/s41586-026-10940-7), [anti-IL-11](https://www.nature.com/articles/s41586-024-07701-9), [early swimming](https://www.nature.com/articles/s41467-025-61443-4), [dietary restriction](https://www.nature.com/articles/s41586-024-08026-3) |
+| `comparisons.py` | [CITP Data Portal](https://citpaging.org/portal/info), [Snell dwarf mice](https://pmc.ncbi.nlm.nih.gov/articles/PMC34422/) and weight groups for caloric restriction |
+| `worm_studies.py` | Additional worm mutants and drug experiments, with workbook references and coordinates for approximate figure traces |
+
+The [CITP](https://citpaging.org/portal/info) is supported by the NIA Division of Aging Biology under grants U01 AG045844, U01 AG045864, U01 AG045829 and U24 AG056052. Cite the original studies and consult the source providers' terms when reusing data.
+
+The following optional commands rebuild the data from public sources. Run them from the repository root in a Python 3 virtual environment. Downloads require network access. The scripts check source file hashes and may stop if providers replace an archive.
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 build.py
+python3 outside.py
+curl -fL https://citpaging.org/static/downloads/citp_all_lifespan.zip -o citp_all_lifespan.zip
+python3 comparisons.py citp_all_lifespan.zip studies-cache/drido_bodyweights_survival.csv
+python3 worm_studies.py worm-cache
+python3 pack.py
+```
+
+## Browser checks
+
+The checks use Playwright with locally installed Google Chrome. They work with the checked-in data without downloading the original studies.
+
+```sh
+python3 -m pip install playwright
+python3 pack.py
+python3 check_runs.py
+python3 check_doses.py
+python3 check_feeding.py
+python3 check.py 'Mouse lifespan.html'
+python3 check_outside.py
+```

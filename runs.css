@@ -1,0 +1,200 @@
+.runpage{font-size:14px}
+.runpage :is(button,input,select){font-weight:400;padding:6px 8px;font-size:14px}
+.runhead,.runbar,.runfilters,.runscale label,#sexKey{display:flex;align-items:center;gap:12px}
+.runhead,.runfilters,.runsettings{justify-content:space-between}
+.runhead{margin-bottom:18px}
+.runhead h1{font:normal clamp(40px,5vw,68px)/1 News,Georgia,serif;letter-spacing:-.048em}
+.runhead em{color:var(--t)}
+.runhead select,.runsettings select{margin-left:6px}
+.runlayout{display:grid;grid-template-columns:292px minmax(0,1fr);gap:30px;border-top:2px solid var(--ink)}
+#picker{border-right:1px solid var(--line);padding-right:20px}
+.runbar{min-height:60px}
+.runbar h2{font-size:27px;margin-right:auto}
+.runbar h2 span{font:italic 24px News;color:var(--red);margin-left:3px}
+#clearRuns,#readings button{background:none;border:none;padding:0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+#runSearch{width:100%;height:37px}
+.runfilters{padding:9px 0;color:var(--sub);font-size:13px;border-bottom:1px solid var(--ink)}
+.runfilters select{border:none;padding:4px 3px 4px 0;color:var(--ink)}
+#runlist{height:clamp(360px,58vh,710px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#runlist label{display:flex;align-items:flex-start;gap:10px;padding:10px 7px 10px 3px;cursor:pointer;border-bottom:1px solid var(--line)}
+.runpage input[type=checkbox]{width:16px;height:16px;margin:2px 0 0;accent-color:var(--swatch,var(--ink));cursor:pointer;flex:none}
+#runlist label:has(:checked){background:color-mix(in srgb,var(--swatch) 6%,transparent)}
+#runlist label:has(:checked) strong{color:var(--swatch)}
+#runlist strong{font-size:15px;line-height:1.2}
+#runlist label:hover,#readings tr[data-trace]:hover{background:#f2ede3}
+#runlist small{font-size:12.5px;clear:both;text-wrap:pretty}
+#runlist .sourceName{font-family:News,Georgia,serif;font-style:italic;font-size:15px;color:var(--sub);line-height:1.2;margin-top:3px}
+#picker>small{padding-top:9px;border-top:1px solid var(--ink)}
+#editRuns,#finishRuns{display:none}
+.runsettings{flex-wrap:wrap;border-bottom:1px solid var(--line);padding:10px 0}
+#sexViews{display:flex}
+#sexViews button{margin-right:-1px;padding:7px 12px}
+#sexViews button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.runscale{min-height:44px;gap:24px}
+.runscale label{gap:6px;margin-left:auto;cursor:pointer}
+#sexKey{gap:18px}
+#sexKey span:before,.traceTitle i{content:"";display:inline-block;width:25px;border-top:2.5px solid;vertical-align:middle;margin-right:7px}
+#sexKey span+span:before,.traceTitle i.dashes{border-top-style:dashed}
+#runGraph{display:grid;grid-template-columns:minmax(0,1fr)}
+#runGraph.dual{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#runGraph h3{font:italic 24px News,Georgia;text-align:center}
+#runGraph svg{font-size:12px;fill:var(--sub);touch-action:pan-y;cursor:crosshair}
+#runGraph .cursor{fill:white;pointer-events:none}
+.emptyPlot{padding:96px 10px;text-align:center;font:italic 22px News,Georgia;color:var(--sub);grid-column:1/-1}
+#runNotes{margin:13px 0;color:var(--sub);font-size:14px}
+#readings table{width:100%;border-collapse:collapse;border-top:1px solid var(--ink);font-size:14px;text-align:right}
+#readings th{font-size:13px;color:var(--sub);font-weight:400;white-space:nowrap}
+#readings :is(td,th){padding:6px;border-bottom:1px solid var(--line)}
+#readings :is(td,th):first-child{text-align:left;padding-left:0}
+#readings :is(td,th):last-child{width:82px;padding-right:0}
+#readings button,#readings a{text-align:left;color:var(--ink);font-weight:500}
+#readings button:hover,#readings a:hover{color:var(--red)}
+.traceTitle{display:flex;align-items:baseline;line-height:1.32}
+.traceTitle i{align-self:flex-start;margin:8px 10px 0 0;flex:none}
+.refCode{font-size:11px;color:var(--sub);letter-spacing:.04em;margin-left:3px}
+@media(max-width:1080px){.runlayout{grid-template-columns:250px minmax(0,1fr);gap:16px}#picker{padding-right:10px}#sexViews button{padding:6px 8px}.runsettings label{font-size:13px}#readings :is(td,th){padding:5px 3px}}
+@media(max-width:920px){
+ .runlayout{display:block}#picker{display:none}
+ #picker.editing{display:flex;flex-direction:column;position:fixed;inset:0;z-index:20;padding:12px 5vw 25px;background:var(--bg)}
+ body:has(#picker.editing){overflow:hidden}
+ #runlist{flex:1;min-height:0}
+ #editRuns,#finishRuns{display:block;background:var(--ink);color:white}
+ #editRuns{margin-top:10px}
+ .runhead h1{font-size:46px}
+}
+@media(max-width:670px){
+ .runhead{flex-wrap:wrap;gap:6px;margin-bottom:10px}
+ .runhead h1{font-size:42px}
+ .runhead label{font-size:13px}
+ .runhead select{max-width:65vw}
+ .runlayout{position:relative}
+ #editRuns{width:100%}
+ .runsettings{gap:7px}
+ #sexViews{width:100%}#sexViews button{flex:auto;font-size:13px;padding:7px 5px}
+ .runscale{gap:10px;font-size:13px}#sexKey{gap:10px}#sexKey span:before{width:17px;margin-right:4px}
+ #runGraph.dual{grid-template-columns:minmax(0,1fr);gap:14px}
+ #readings table,#readings tbody{display:block}
+ #readings thead{display:none}
+ #readings tr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;border-bottom:1px solid var(--line);padding:8px 0}
+ #readings td,#readings td:first-child,#readings td:last-child{border:0;padding:0;width:auto;font-size:13px}
+ #readings td:first-child{width:100%}
+ #readings td:nth-child(3):before{content:"n = "}
+ #readings td:nth-last-child(4):nth-child(4):after{content:" g"}
+ #readings td:nth-last-child(3):before{content:"Median "}
+ #readings td:nth-last-child(2) small{display:none}
+ #readings td:last-child{margin-left:auto}
+}
+
+#runGraph>div{position:relative}
+.dayTip{position:absolute;top:12%;background:rgba(251,250,245,.97);border:1px solid var(--ink);padding:9px 12px;font-size:12px;pointer-events:none;max-width:64%;max-height:75%;overflow:hidden}
+.dayTip div{display:flex;align-items:center;gap:7px;line-height:1.75}
+.dayTip div b{margin-left:auto}
+.dayTip div span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dayTip i{border-top:2px solid;width:17px;flex:none}
+.dayTip i.dashes{border-top-style:dashed}
+#readings button.dropRun{color:var(--sub);font-size:19px;margin-left:auto;text-decoration:none;padding:0 6px;line-height:1}
+#readings button.dropRun:hover{color:var(--red)}
+#alignLabel:not([hidden]){display:flex;gap:7px;cursor:pointer;margin-top:13px}
+.controlKey:after{content:"";width:23px;border-top:2px solid #44423e}
+.controlKey:has(input:not(:checked)):after{opacity:.2}
+#dayHead{cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+#readings td:last-child{white-space:nowrap}
+@media(max-width:670px){
+ .controlKey:after{display:none}
+ #readings tbody td:last-child:before{content:attr(data-age) " · "}
+}
+#sexKey .femaleKey:before{border-top-style:dashed}
+
+#species{display:flex;margin-right:auto;margin-left:20px}
+#species button{padding:8px 16px;margin-right:-1px}
+#species [aria-pressed=true],#multiRuns[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+#multiRuns{font-size:13px;padding:5px 7px}
+#picker .runbar{gap:7px}
+#runlist label{position:relative}
+#runlist input[type=radio]{position:absolute;clip-path:inset(50%);opacity:0;pointer-events:none;width:1px;height:1px}
+#runlist label:has(input[type=radio]){padding-left:12px}
+#runlist label:has(input[type=radio]:checked){box-shadow:inset 3px 0 var(--swatch)}
+#runlist label:focus-within:has(:focus-visible){outline:1px solid var(--ink);outline-offset:-1px}
+.worms .runsettings{justify-content:flex-start}
+.worms .runsettings strong{font:italic 25px News,Georgia}
+.worms #sexViews,.worms .runsettings label{display:none}
+#sexKey .sex-f:before{border-top-style:dashed}
+#sexKey .sex-m:before{border-top-style:solid}
+#sexKey .sex-p:before,.traceTitle i.dots,.dayTip i.dots{border-top-style:dotted}
+.wormSource{margin-top:20px}
+@media(max-width:1050px){.runhead{flex-wrap:wrap}#species{margin-left:0}.runhead h1{font-size:46px}}
+@media(max-width:670px){.runhead h1{font-size:37px}#species button{padding:5px 10px}#species{margin-left:auto;margin-right:0}.runhead label{width:100%}.runhead select{max-width:64vw}.runscale{flex-wrap:wrap;gap:4px 10px}#sexKey{flex-wrap:wrap;gap:8px}#sexKey span:before{width:12px}.runbar.runscale{padding:9px 0}.worms .runsettings strong{font-size:21px}.worms .runsettings{font-size:13px}}
+
+
+#sexViews{align-items:center}
+#sexViews button{display:grid;place-items:center;padding:0;flex:none;width:44px;height:39px}
+#sexViews button:focus-visible{position:relative;outline-offset:2px}
+#splitChoice:not([hidden]){display:flex;align-items:center;gap:6px;margin-left:16px;cursor:pointer}
+#splitChoice input{margin:0}
+@media(max-width:670px){#sexViews button{width:48px;height:42px}#sexKey .sex-f:before{width:19px}}
+
+
+#main.wrap{margin-top:16px;border-top:4px solid var(--ink);padding-top:24px}
+#contextDetail{margin-top:26px;padding-top:12px;border-top:1px solid}
+#returnToPlot{margin-bottom:22px}
+#mouseFilters,#wormFilters{display:flex;gap:6px;padding-top:10px}
+#mouseFilters select,#wormFilters select{flex:1;min-width:0;padding:5px;font-size:13px}
+#mouseFilters #rankSex{flex:0 0 38%}
+#wormFilters #wormSort{flex:0 0 51%}
+#sortBasis{padding:7px 0;border:0;border-bottom:1px solid var(--line);font-size:12px}
+#sortBasis[hidden],#rankSex[hidden]{display:none}
+#runlist label>span{flex:1;min-width:0}
+.effectSize{float:right;margin-left:4px;font-weight:500;font-size:13px;line-height:19px;color:var(--sub)}
+#runlist label:has(:checked) .effectSize{color:var(--swatch)}
+.worms #runlist{height:clamp(340px,54vh,645px)}
+@media(max-width:920px){.worms #runlist{height:auto}}
+@media(max-width:540px){.worms .runsettings{flex-wrap:wrap}.worms .runsettings strong{font-size:20px}}
+
+
+.worms #runlist small{clear:both}
+.worms #runlist .sourceName{font-size:14px}
+.worms #runlist strong{overflow-wrap:anywhere}
+#runlist label>span{display:block}
+
+#seeAgents,#agentsFigure [data-sort]{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
+#agentsFigure [data-sort]{text-align:right;padding:5px 0}
+#agentsFigure [data-direction]{color:var(--t);font-weight:600}
+#agentsFigure [data-direction=desc]:after{content:" ↓"}
+#agentsFigure [data-direction=asc]:after{content:" ↑"}
+@media(max-width:580px){
+ #agentsFigure .comp{grid-template-columns:minmax(0,1fr) repeat(3,53px);gap:2px 4px}
+ #agentsFigure .comp>*:nth-child(4){display:block}
+ #agentsFigure .comp>*:nth-child(2){grid-row:2;grid-column:1/-1}
+ #agentsFigure .comp.header{padding-bottom:0}
+}
+
+#runSearch{min-width:0;flex:1}
+#picker #multiRuns{display:grid;place-items:center;width:37px;height:37px;padding:0;flex:none}
+#picker .searchBar{padding:10px 0 0;min-height:0}
+#picker .runfilters{gap:6px}
+#picker .runfilters select{min-width:0;max-width:62%}
+#totalRuns{white-space:nowrap}
+#dosePanel .doses{border-bottom:1px solid var(--line);padding:10px 0 13px}
+.doseHeader,.doseStrip{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.doseHeader{font-size:13px;gap:12px}
+.doseHeader small{margin-left:auto;font-size:12px;color:var(--sub)}
+.doseStrip{margin-top:8px}
+.doseStrip strong{font-size:13px;min-width:84px}
+#dosePanel :is(button,select){font-size:13px;padding:5px 8px}
+#dosePanel button[data-action]{border:none;text-decoration:underline;text-underline-offset:3px;background:none}
+#dosePanel .dose{display:grid;text-align:left;gap:2px;min-width:66px;line-height:1.3;border-top:3px solid var(--line);padding:5px 8px}
+#dosePanel .dose b{font-size:12px;font-weight:500;color:var(--sub)}
+#dosePanel .dose[aria-pressed=true]{border-color:var(--dose);background:color-mix(in srgb,var(--dose) 7%,var(--bg))}
+#dosePanel .dose[aria-pressed=true] b{color:var(--dose)}
+@media(max-width:540px){.doseHeader small{margin-left:0}.doseHeader,.doseStrip{gap:5px}#dosePanel .dose{min-width:60px;padding:4px 6px}}
+
+
+.feedingContext{margin:22px 0 8px;line-height:1.45}
+.feedingContext h3{font:23px News,Georgia,serif;letter-spacing:-.025em;margin-bottom:7px}
+.feedingContext>div,.feedingContext>p{padding:8px 0;border-top:1px solid var(--line)}
+.feedingContext details{margin-top:5px}
+.feedingContext summary{font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.massPlots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;margin:15px 0 6px}
+.massPlots figure{max-width:480px;min-width:0}
+.massPlots figcaption{margin-bottom:7px}
+.massPlots .tracekey{font-size:13px;gap:6px 14px}

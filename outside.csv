@@ -1,0 +1,43 @@
+experiment,arm,n,censored,median_age_days,start_of_curve_days
+"Semaglutide, female",control,39,0,742.0,600
+"Semaglutide, female",intervention,40,0,834.0,600
+"Anti-IL-11, female",control,13,0,820.0,525
+"Anti-IL-11, female",intervention,13,6,1025.0,525
+"Anti-IL-11, male",control,25,2,912.0,525
+"Anti-IL-11, male",intervention,24,12,1117.0,525
+"Early swimming, female",control,48,0,907.19,30
+"Early swimming, female",intervention,49,0,904.298,30
+"Early swimming, male",control,47,0,783.766,30
+"Early swimming, male",intervention,56,0,780.418,30
+"Fast 1 day/week, female",control,188,2,765.0,180
+"Fast 1 day/week, female",intervention,188,3,855.0,180
+"Fast 2 days/week, female",control,188,2,765.0,180
+"Fast 2 days/week, female",intervention,190,3,846.0,180
+"20% calorie restriction, female",control,188,2,765.0,180
+"20% calorie restriction, female",intervention,189,3,904.0,180
+"40% calorie restriction, female",control,188,2,765.0,180
+"40% calorie restriction, female",intervention,182,2,1043.0,180
+ITP females alive after day 600,C2004,259,7,906,600
+ITP females alive after day 600,C2005,275,1,896,600
+ITP females alive after day 600,Rapa,132,1,1018,600
+ITP females alive after day 600,C2006,254,34,903,600
+ITP females alive after day 600,C2007,257,2,884,600
+ITP females alive after day 600,C2009,259,35,902,600
+ITP females alive after day 600,C2010,262,11,917,600
+ITP females alive after day 600,C2011,274,4,886,600
+ITP females alive after day 600,C2012,264,1,883,600
+ITP females alive after day 600,C2013,266,0,900,600
+ITP females alive after day 600,C2014,264,1,907,600
+ITP females alive after day 600,C2015,265,2,911,600
+ITP females alive after day 600,rapa_hi_continuous,123,0,1049,600
+ITP females alive after day 600,rapa_hi_cycle,126,2,994,600
+ITP females alive after day 600,rapa_hi_start_stop,128,2,952,600
+ITP females alive after day 600,C2016,290,0,884,600
+ITP females alive after day 600,C2017,256,1,884,600
+ITP females alive after day 600,C2018,274,0,885,600
+ITP females alive after day 600,Fis_Cyc,132,6,878,600
+ITP females alive after day 600,Fis_On,135,0,893,600
+ITP females alive after day 600,C2019,265,1,908,600
+ITP females alive after day 600,C2020,256,1,913,600
+ITP females alive after day 600,C2021,267,2,888,600
+ITP females alive after day 600,pooled,4507,103,897,600
