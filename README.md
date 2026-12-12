@@ -1,6 +1,8 @@
 # Lifespan Explorer
 
-Compare mouse and worm survival curves against their study controls. The explorer runs locally in a browser. All plotted data are included, with no server, account or API key required.
+A Weights & Biases (W&B)–style explorer for comparing lifespan plots across interventions. The focus is the NIA Interventions Testing Program (ITP), with selected examples from other mouse and worm studies.
+
+Select runs to overlay survival curves and compare each intervention with its own controls. The explorer runs locally in a browser. All plotted data are included, with no server, account or API key required.
 
 ![Mouse survival curves for acarbose plus rapamycin, with the intervention list sorted by female median lifespan gain](docs/explorer.png)
 
