@@ -111,9 +111,9 @@ aldr=trace(157,[(730,100),(760,98),(780,95),(795,88),(815,84),(835,77),(850,71),
 dr=trace(190,[(730,100),(785,99),(825,97),(875,96),(910,94),(945,90),(990,86),(1020,82),(1050,76),(1080,68),(1100,62),(1130,55),(1150,50),(1180,43),(1210,37),(1250,33),(1290,29),(1320,24),(1360,19),(1390,15),(1420,10),(1450,6),(1480,0)])
 dral=trace(194,[(730,100),(760,99),(795,96),(820,92),(850,86),(890,82),(925,79),(960,74),(990,69),(1020,62),(1050,55),(1070,50),(1090,46),(1120,40),(1150,34),(1180,28),(1200,23),(1220,17),(1250,11),(1290,6),(1330,4),(1375,0)])
 for key,option,pair,control in [
- ('hahn-in','Free → restricted',[al,aldr],'Always free-fed'),
- ('hahn-out','Restricted → free',[dr,dral],'Restricted from 12 wk')]:
-    add(key,'Diet switch','Oliver Hahn et al.','2019 · C3B6F1 · 24 mo · '+option,option,
+ ('hahn-in','24 mo · Free → restricted',[al,aldr],'Always free-fed'),
+ ('hahn-out','24 mo · Restricted → free',[dr,dral],'Restricted from 12 wk')]:
+    add(key,'Diet switch','Oliver Hahn et al.','2019 · C3B6F1 · '+option,option,
         'https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1',[730,'24 mo'],{'f':pair},control,
         'Fig. 1c begins with survivors near the switch (721–746 days). Compare with mice on the same prior diet. Restriction provided 60% of free-fed intake. Starting weight did not predict lifespan. Among mice starting restriction, faster weight loss was associated with earlier death.',
         group='switch',search='nutritional memory dietary caloric restriction ad libitum ALDR DRAL switches')

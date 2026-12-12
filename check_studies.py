@@ -15,7 +15,9 @@ with sync_playwright() as p:
     studies=t.evaluate('additionalStudies')
     assert len(studies)>=18
     for worm in (False,True):
-        if worm:t.click('#wormView')
+        if worm:
+            t.click('#wormView')
+            t.wait_for_selector('#wormType')
         for r in studies:
             if ('w' in r['arms'])!=worm:continue
             t.fill('#runSearch',r['id'])

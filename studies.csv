@@ -21,10 +21,10 @@ ntx-low,C. elegans,Naltrexone,2.5 μM,,Water vehicle,880,17,figure estimate,publ
 ntx-low,C. elegans,Naltrexone,2.5 μM,,intervention,880,20,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC11126937/
 ntx-high,C. elegans,Naltrexone,50 μM,,Water vehicle,120,20,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC11126937/
 ntx-high,C. elegans,Naltrexone,50 μM,,intervention,120,20,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC11126937/
-hahn-in,mouse,Diet switch,Free → restricted,female,Always free-fed,157,885,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
-hahn-in,mouse,Diet switch,Free → restricted,female,intervention,157,930,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
-hahn-out,mouse,Diet switch,Restricted → free,female,Restricted from 12 wk,190,1150,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
-hahn-out,mouse,Diet switch,Restricted → free,female,intervention,194,1070,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
+hahn-in,mouse,Diet switch,24 mo · Free → restricted,female,Always free-fed,157,885,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
+hahn-in,mouse,Diet switch,24 mo · Free → restricted,female,intervention,157,930,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
+hahn-out,mouse,Diet switch,24 mo · Restricted → free,female,Restricted from 12 wk,190,1150,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
+hahn-out,mouse,Diet switch,24 mo · Restricted → free,female,intervention,194,1070,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
 mcat4033,mouse,Mitochondrial catalase,Line 4033,pooled,WT littermates · 4033,44,785,figure estimate,figure estimate,https://doi.org/10.1126/science.1106653
 mcat4033,mouse,Mitochondrial catalase,Line 4033,pooled,intervention,20,944,figure estimate,figure estimate,https://doi.org/10.1126/science.1106653
 mcat4403,mouse,Mitochondrial catalase,Line 4403,pooled,WT littermates · 4403,58,791,figure estimate,figure estimate,https://doi.org/10.1126/science.1106653
