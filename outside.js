@@ -164,18 +164,26 @@ function feedingContext(lines){
   groups.get(l.run).push(l)
  }
  const items=[]
+ const shown=group=>outsideLines.some(l=>l.run.group===group)
+ if(shown('ocampo'))items.push(`<p><a href="https://www.youtube.com/watch?v=cKgAS6GAfa4&amp;t=4146s">Borch Jensen · 1:09:06 ↗</a> · In normally aging mice the 2016 paper reported tissue recovery. <a href="https://www.nature.com/articles/s41586-020-2975-4">Lu et al. ↗</a> studied vision after OSK. Neither result establishes longer life in normally aging mice.</p>`)
+ if(shown('attac'))items.push(`<p><a href="https://www.youtube.com/watch?v=cKgAS6GAfa4&amp;t=4429s">Borch Jensen · 1:13:49 ↗</a> · INK-ATTAC targets cells marked by p16 (Cdkn2a). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3468323/">The 2011 study ↗</a> used accelerated-aging mice. The 2016 cohorts aged normally.</p>`)
  const seen=new Set(),described=new Set()
  if(lines.length>outsideLines.length)items.push('<p><b>ITP</b> · All groups had free access to food.</p>')
  for(const [run,curves] of groups){
-  const title=`<a href="${run.link}" target="_blank" rel="noopener">${run.title} ↗</a>`
+  const title=`<a href="${run.link}" target="_blank" rel="noopener">${run.displayTitle||run.title} ↗</a>`
   if(run.author){
    const key=run.group==='akg'?run.group:run.id
    if(seen.has(key))continue
    seen.add(key)
-   const text=run.group==='akg'?'CaAKG':run.variant
+   const text=run.displayTitle||(run.group==='akg'?'CaAKG':run.variant)
    const caption=described.has(run.context)?'':`<p><b>${title}</b> · ${run.context}</p>`
    described.add(run.context)
    const mass=run.mass?curves.filter(l=>run.mass[l.s]).map(l=>{
+    if(run.massUnit==='weeks'){
+     return `<figure><figcaption>Weight relative to week 6 · Age in weeks</figcaption>
+       <div class="tracekey">${seriesTag('No doxycycline',0)}${seriesTag(text,1)}</div>
+       ${plotStudy(run.mass[l.s],[6,10,14,18,22,26,28],[50,70,90,110],true,false,'Week','%')}</figure>`
+    }
     const months=run.massUnit==='months'
     const xt=months?[5,10,14,18,22,26]:run.group==='akg'?[540,630,720,810,900]:[125,300,475,650,825,1000]
     return `<figure><figcaption>${l.s==='m'?'Male':'Female'} · Age in ${months?'months':'days'}</figcaption>
@@ -208,5 +216,5 @@ function feedingContext(lines){
   items.push(`<div><p>${intro} ${context}</p><details data-mass="${run.id}"><summary>Mean body weight over time</summary>
     <div class="massPlots">${plots}</div><small>Each point averages the mice weighed at that visit. Sample sizes change over time. ${run.src==='sema'?'A separate cohort ate 24% less on semaglutide. The five-month calorie-matched study assessed function. It did not test whether eating less explained the lifespan gain.':''}</small></details></div>`)
  }
- return `<section class="feedingContext"><h3>Feeding and body weight</h3>${items.join('')}</section>`
+ return `<section class="feedingContext"><h3>${shown('ocampo')||shown('attac')?'Study design and feeding':'Feeding and body weight'}</h3>${items.join('')}</section>`
 }

@@ -2,9 +2,9 @@
 const runs = (() => {
  const palette=['var(--t)','#19668b','#26805a','#864790','#b4780c','#3844a1','#ac3760','#127e80']
  const initialMouse='2017-RaAc_9'
- const featured=[initialMouse,'sema','2015-rapa_hi_continuous','snell','dr20','il','swim']
+ const featured=[initialMouse,'sema','2015-rapa_hi_continuous','snell','oskm','attac-mix','dr20','il','swim']
  const snellSource='https://pmc.ncbi.nlm.nih.gov/articles/PMC34422/#F1'
- const seriesName=s=>s==='p'?'Pooled':s==='w'?'Worms':sexLabel(s)
+ const seriesName=s=>s==='u'?'Unspecified':s==='p'?'Pooled':s==='w'?'Worms':sexLabel(s)
  let wormSort='gain',wormType='all',mouseSort='featured',rankSex='m'
  const sortOptions=`<option value="gain">Median gain % ↓</option><option value="gainAsc">Median gain % ↑</option><option value="days">Days gained ↓</option><option value="daysAsc">Days gained ↑</option><option value="name">Name A–Z</option>`
  const source=r=>r.model?(r.observed?'Observational':r.model==='flies'?'Drosophila':'Trial'):r.worm?.kind||(r.worm?.author?r.worm.genetic?'Mutant':'Drug':r.worm?'CITP':r.itp?'ITP':'Non-ITP')
@@ -34,7 +34,7 @@ const runs = (() => {
     r.regimen=regimen?.[2]||''
    }else if(r.author&&!r.worm){
     r.groupTitle=r.title
-    r.start=r.marker[0]/30.4375
+    r.start=r.marker[0]==null?Infinity:r.marker[0]/30.4375
    }else if(r.src==='dr'){
     const fasting=r.id.endsWith('D')
     r.groupTitle=fasting?'Intermittent fasting':'Caloric restriction'
@@ -273,7 +273,7 @@ const runs = (() => {
   $('#runlist').onchange=e=>{
    const id=e.target.value
    const run=catalog.get(id)
-   if(animal&&multi&&run.arms.p&&!chosen.has(id))mode='both'
+   if(multi&&run.arms.p&&!chosen.has(id))mode='both'
    if(!worm&&run.family&&!chosen.has(id))preferredSchedule.set(run.family,id)
    if(!multi){
     chosen.clear();add(id)
@@ -384,6 +384,8 @@ const runs = (() => {
    <p>Insulin and mTOR signaling help cells respond to nutrients. Several lifespan experiments change these signals directly. Select a comparison to see its survival curves.</p>
    <a href="#worms?show=double"><b>Worms · daf-2 + rsks-1</b>Insulin-like receptor and S6 kinase mutations</a>
    <a href="#flies?show=fly21"><b>Flies · Ilp2, Ilp3, Ilp5</b>Loss of three insulin-like peptides</a>
+   <a href="#runs?show=oskm"><b>Mice · OSKM</b>Partial reprogramming in a progeria model</a>
+   <a href="#runs?show=attac-mix"><b>Mice · p16 (Cdkn2a)</b>Clearance of cells expressing a senescence marker</a>
    <a href="#runs?show=snell"><b>Mice · Pou1f1 (Pit1)</b>Snell dwarf mutation affecting pituitary hormones</a>
    <a href="#runs?show=2015-rapa_hi_continuous"><b>Mice · mTORC1</b>Rapamycin inhibits this protein complex</a>
    <p>The diet trials in dogs and macaques cannot tell us which gene caused a lifespan difference.</p>
@@ -417,7 +419,7 @@ const runs = (() => {
   const btn=e.target.closest('[data-schedule]')
   if(!btn)return
   const r=catalog.get(btn.dataset.schedule)
-  if(animal&&multi&&r.arms.p&&!chosen.has(r.id))mode='both'
+  if(multi&&r.arms.p&&!chosen.has(r.id))mode='both'
   if(query.trim()&&!matchesSearch(r,query.trim().split(/\s+/).map(norm))){
    query='';$('#runSearch').value=''
   }
@@ -456,8 +458,8 @@ const runs = (() => {
    }
    if(current.variant){
     const choices=rows.filter(r=>chosen.has(r.id)||(scope==='itp'?r.itp:scope==='other'?!r.itp:true))
-    const caption=current.author||'ITP'
-    return `<section class="scheduleSet" aria-label="${current.title}"><div class="scheduleName"><strong>${current.groupTitle}</strong><small>${caption}</small></div>${options('schedule',multi?'Compare':current.observed?'Size':flies?'Run':years?'Cohort':'Study',choices,r=>r.variant)}</section>`
+    const caption=current.group==='attac'?'Baker et al. · INK-ATTAC':current.author||'ITP'
+    return `<section class="scheduleSet" aria-label="${current.title}"><div class="scheduleName"><strong>${current.groupTitle}</strong><small>${caption}</small></div>${options('schedule',multi?'Compare':current.group==='ocampo'?'Comparison':current.observed?'Size':flies?'Run':years?'Cohort':'Study',choices,r=>r.variant)}</section>`
    }
    const unique=(all,key)=>[...new Set(all.map(r=>r[key]))]
    const starts=unique(rows,'start')
@@ -607,7 +609,7 @@ const runs = (() => {
   $('#runlist').scrollTop=0
   $('#totalRuns').textContent=model==='dogs'?items.length+(items.length===1?' study':' studies'):items.length+(worm?' run':' intervention')+(items.length===1?'':'s')
   $('#runlist').innerHTML=items.map(r=>{
-   const sex=r.worm?'':r.arms.p?'Sexes pooled':r.arms.f&&r.arms.m?'':r.arms.f?'Female only':'Male only'
+   const sex=r.worm?'':r.sexUnknown?'Sex unspecified':r.arms.p?'Sexes pooled':r.arms.f&&r.arms.m?'':r.arms.f?'Female only':'Male only'
    const byline=r.worm&&r.family?describeGroup(r):r.author?r.author:r.worm?.author?r.worm.pair[0].approx?'Figure trace'+(r.id==='azt'?' · reported medians':''):'Individual records':r.arms.p?'Flurkey et al. · Fig. 1':r.itp?'':descriptions[r.src][0].split(' · ')[0]
    const grouped=!worm&&seriesFor(r).length>1
    const detail=grouped?mouseDescription(r,ranked):source(r)+' · '+r.info
@@ -627,7 +629,7 @@ const runs = (() => {
   const lines=[],refs=new Map(),missing=[]
   for(const [id,i] of chosen){
    const run=catalog.get(id)
-   if(run.arms.p&&mode!=='both'){missing.push((run.id==='snell'?'Snell dwarf':run.title)+' pools both sexes. Select both icons and turn off Split panels to see it');continue}
+   if(run.arms.p&&mode!=='both'){missing.push((run.id==='snell'?'Snell dwarf':run.title)+(run.sexUnknown?' has no sex-specific curves.':' pools both sexes.')+' Select both icons and turn off Split panels to see it');continue}
    const sexes=worm?['w']:run.arms.p?['p']:['m','f'].filter(s=>mode.length>1||mode===s)
    if(!sexes.some(s=>run.arms[s])){missing.push(run.title+' has no '+sexLabel(mode).toLowerCase()+' curve');continue}
    if(quart&&!Object.values(run.arms)[0].q.length){missing.push(run.title+' lacks linked weight quartiles');continue}
@@ -646,12 +648,12 @@ const runs = (() => {
      const family=[r.year||run.reference||run.src,sites].join('/')
      const ix=group.includes(family)?group.indexOf(family):group.length
      const info=flies?run.variant:worm?run.info.split(' · ').slice(0,2).join(' · '):run.itp?`ITP ${r.year} · ${sites.join(', ')}`:run.info.split(' · ').slice(0,2).join(' · ')
-     refs.set(k,{s,family,labs:run.worm?.labs,ref:'C'+(ix+1),title:r.control||'Control',info,arm:pair[0],count:0,
+     refs.set(k,{s,family,sexUnknown:run.sexUnknown,labs:run.worm?.labs,ref:'C'+(ix+1),title:r.control||'Control',info,arm:pair[0],count:0,
       ink:['var(--c)','#786343','#766c83','#41615d'][ix]||color(ix+13)})
     }
     const ctrl=refs.get(k)
     ctrl.count++
-    lines.push({run,s,r,labs:run.worm?.labs,pair,ctrl,title:run.title,info:run.info,arm:pair[1],ink:color(i),ref:ctrl.ref})
+    lines.push({run,s,r,sexUnknown:run.sexUnknown,labs:run.worm?.labs,pair,ctrl,title:run.displayTitle||run.title,info:run.info,arm:pair[1],ink:color(i),ref:ctrl.ref})
    }
   }
   const all=controls?[...lines,...refs.values()]:lines
@@ -691,7 +693,7 @@ const runs = (() => {
   $('#alignStart').checked=aligned
   const {all,lines,missing,refs}=collect(aligned)
   if(mode==='both'){
-   const shown=new Set(lines.map(l=>l.s))
+   const shown=new Set(lines.map(l=>l.sexUnknown?'u':l.s))
    $('#sexKey').innerHTML=worm?'':Array.from(shown).sort().reverse().map(s=>`<span class="sex-${s}">${seriesName(s)}</span>`).join('')
   }
   const notes=[]
@@ -711,12 +713,14 @@ const runs = (() => {
    if(model==='macaques')notes.push('Arrows show approximate average starts. Follow-up was incomplete.')
    if(flies&&lines.some(l=>l.run.genes))notes.push('Drugs were added to food two days after adult emergence.')
   }else if(lines.some(l=>!l.run.itp)){
+   const studies=[...new Set(lines.map(l=>l.run.studyNote).filter(Boolean))]
+   notes.push(...studies)
    if(lines.some(l=>l.run.id==='snell'))notes.push('Snell dwarf and sibling curves are approximate, read from <a href="'+snellSource+'">Flurkey et al., Fig. 1 ↗</a>.')
-   notes.push(aligned?'Survival starts at day 600. ITP start ages use 30.44 days per month. The strains differ.':'Curves begin at study entry. Strains and entry ages can differ. Compare each run with its own control.')
+   if(!studies.length||lines.some(l=>!l.run.studyNote))notes.push(aligned?'Survival starts at day 600. ITP start ages use 30.44 days per month. The strains differ.':'Curves begin at study entry. Strains and entry ages can differ. Compare each run with its own control.')
    if(lines.some(l=>l.run.id==='sema'))notes.push('<a href="#outside">Check the saline controls ↗</a>')
   }
   if(!worm&&!animal&&lines.some(l=>l.run.author)){
-   notes.push('Additional mouse curves are figure estimates. ≈ marks an estimated median or gain.')
+   notes.push('Curves are figure estimates. ≈ marks an estimated median or gain.')
   }
   if(quart){
    if(lines.some(l=>l.run.itp))notes.push('ITP mice ate freely. Weight ranks are relative to each arm and site among six-month survivors. Sites count equally.')
@@ -736,10 +740,11 @@ const runs = (() => {
    return
   }
   const min=aligned?600:!worm&&all.every(l=>l.arm.p[0]>=700)?600:0
-  const max=animal?(flies?120:model==='dogs'?(lines.some(l=>l.run.observed)?30:16):45):worm?(chosen.has('mg44')?280:lines.some(l=>l.arm.p.at(-2)>60)?120:60):Math.max(...all.map(l=>l.arm.p.at(-2)))>1600?1800:1600
+  const lastAge=Math.max(...all.map(l=>l.arm.p.at(-2)))
+  const max=animal?(flies?120:model==='dogs'?(lines.some(l=>l.run.observed)?30:16):45):worm?(chosen.has('mg44')?280:lines.some(l=>l.arm.p.at(-2)>60)?120:60):lastAge<=240?240:lastAge<=500?500:lastAge>1600?1800:1600
   const panels=mode==='split'?['m','f']:['both']
   const render=panels.map(s=>panel(plot,s,s==='both'?all:all.filter(l=>l.s===s),min,max))
-  const focusDay=animal?(flies?75:model==='dogs'?12:25):worm?max===280?150:max===120?60:20:900
+  const focusDay=animal?(flies?75:model==='dogs'?12:25):worm?max===280?150:max===120?60:20:max===240?140:max===500?250:900
   const move=day=>{
    age=day
    const values=all.map(l=>surviving(l.arm.p,day??focusDay))
@@ -789,7 +794,7 @@ const runs = (() => {
       `<a href="${l.run.link}" target="_blank" rel="noopener">${l.title} ↗</a>`:l.title
     return `<tr data-trace="${i}"><td><div class="traceTitle"><i style="color:${l.ink}" class="${l.s==='p'?'dots':dashed(l)?'dashes':''}"></i><div>
      ${title} <span class="refCode">${l.ref}</span><small>${l.run?source(l.run)+' · ':''}${l.info}</small></div>${multi&&l.run?`<button class="dropRun" data-drop="${l.run.id}" aria-label="Remove ${l.run.title} from all views" title="Remove run">×</button>`:''}</div></td>
-     <td>${worm?l.labs||'—':seriesName(l.s)}</td><td>${l.arm.n}</td>${quart?`<td>${l.arm.g}</td>`:''}
+     <td>${worm?l.labs||'—':l.sexUnknown?'Unspecified':seriesName(l.s)}</td><td>${l.arm.n}</td>${quart?`<td>${l.arm.g}</td>`:''}
      <td><b>${l.arm.approx&&!l.arm.reported?'≈':''}${years?l.arm.m.toFixed(2):flies?Number(l.arm.m.toFixed(1)):Math.round(l.arm.m)} ${years?'yr':'d'}</b></td>
      <td>${l.run?.observed?'—':l.run?`${l.arm.approx&&!l.arm.reported?'≈'+sign(gain(l.pair),0)+'%':pct(l.pair)}<small>${l.arm.approx&&!l.arm.reported?'≈':''}${years?sign(l.arm.m-l.pair[0].m,2)+' yr':flies?sign(l.arm.m-l.pair[0].m,1)+' days':delta(l.pair)}</small>`:'—'}</td>
      <td id="val${i}"></td></tr>`
@@ -829,13 +834,13 @@ const runs = (() => {
   const ends=[]
   const marks=[...times.values()].sort((a,b)=>a.day-b.day)
   for(const m of marks){
-   const before=m.day<min
+   const before=m.day!=null&&m.day<min
    m.label=(before?'← ':'')+(['Inherited','Adult assay','L4 stage','Study origin'].includes(m.caption)?m.caption:'Start · '+m.caption)
-   m.cx=x(Math.max(m.day,min))
-   m.left=Math.min(m.cx+5,w-102)
+   m.cx=x(m.day==null?min:Math.max(m.day,min))
+   m.left=Math.min(m.cx+5,w-110)
    let row=0
    while(ends[row]>m.left)row++
-   ends[row]=m.left+94
+   ends[row]=m.left+106
    m.row=row
    m.color=m.inks.size===1?[...m.inks][0]:'#524e45'
   }
@@ -859,13 +864,17 @@ const runs = (() => {
    const t=y(v*1000)
    html+=`<path d="M43 ${t}H${w-17}" stroke="${v===50?'var(--sub)':'var(--line)'}" ${v===50?'stroke-dasharray="3 3"':''}/>`+tick(34,t+4,v+'%','end')
   }
-  const step=years?(max===16?2:5)*(w<520?2:1):flies?(w<520?30:10):worm?max/(w<520?4:max===280?7:12):w<520?(max-min)/4:200
+  const step=years?(max===16?2:5)*(w<520?2:1):flies?(w<520?30:10):worm?max/(w<520?4:max===280?7:12):w<520?(max-min)/4:max===240?30:max===500?50:200
   for(let d=min;d<=max;d+=step){
    html+=`<path d="M${x(d)} ${top}V${b}" stroke="transparent"/>`+tick(x(d),b+19,d)
   }
   html+=tick(x((min+max)/2),h-2,years?'Age in years':flies?'Adult age in days':worm?(lines.some(l=>l.run?.id==='azt'||l.run?.marker?.[1]==='L4 stage')?'Days from study origin':'Adult age in days'):'Age in days')
   for(const {cx,day,left,label,row,color} of marks){
    const yy=top-15-(rows-1-row)*19
+   if(day==null){
+    html+=`<text class="treatmentStart" x="${left}" y="${yy}" fill="${color}" font-weight="500">${label}</text>`
+    continue
+   }
    html+=`<g class="treatmentStart" data-day="${day}" fill="${color}">
     <text x="${left}" y="${yy}" font-weight="500">${label}</text>
     <path d="M${cx} ${yy-7}V${top-4}" stroke="${color}"/>
@@ -892,9 +901,9 @@ const runs = (() => {
     tip.style.right=x(day)>w/2?'auto':'5%'
     tip.innerHTML=`<b>${years?'Age':'Day'} ${day} · surviving</b>`+lines.map(l=>{
      const value=values[l.index]
-     let short=animal&&l.run?l.run.variant:l.ref
+     let short=l.run?.studyNote?l.run.variant:animal&&l.run?l.run.variant:l.ref
      if(l.run?.itp)short=isMix(l.r)?l.r.start+' mo':l.info.replace(' · start ',' · ')
-     return `<div><i class="${l.s==='p'?'dots':dashed(l)?'dashes':''}" style="color:${l.ink}"></i><span>${l.title} · ${short} · ${worm?l.info:l.s==='p'?'pooled':l.s.toUpperCase()}</span><b>${value==null?'–':l.arm.approx?'≈'+Math.round(value/1000)+'%':(value/1000).toFixed(1)+'%'}</b></div>`
+     return `<div><i class="${l.s==='p'?'dots':dashed(l)?'dashes':''}" style="color:${l.ink}"></i><span>${l.title} · ${short} · ${worm?l.info:l.sexUnknown?'sex unspecified':l.s==='p'?'pooled':l.s.toUpperCase()}</span><b>${value==null?'–':l.arm.approx?'≈'+Math.round(value/1000)+'%':(value/1000).toFixed(1)+'%'}</b></div>`
     }).join('')
    }
    const a=Math.max(78,Math.min(x(day),w-54))

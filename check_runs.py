@@ -12,7 +12,7 @@ with sync_playwright() as p:
  t.goto(url)
  t.wait_for_selector('#runGraph svg')
  t.evaluate('document.fonts.ready')
- extra=t.evaluate('additionalStudies.length-18')
+ extra=t.evaluate('additionalStudies.filter(r=>r.group==="nexus").length')
  def count(selector,n):
   observed=t.locator(selector).count()
   assert observed==n,(selector,n,observed,errors)
@@ -54,7 +54,7 @@ with sync_playwright() as p:
  count('#examples,#weightMetric,#picked,#studyNotes',0)
  count('#sexViews button',2)
  count('#sexViews button[aria-pressed=true]',2)
- count('#runlist input',71)
+ count('#runlist input',73)
  count('#runlist input[type=checkbox]',0)
  count('#runlist input:checked',1)
  paths(4)
@@ -62,7 +62,7 @@ with sync_playwright() as p:
  assert '9 mo' in t.inner_text('#runGraph')
  draw('single.png')
  titles=t.locator('#runlist strong').all_text_contents()
- assert len(titles)==len(set(titles))==71
+ assert len(titles)==len(set(titles))==73
  def mouse_row(name):
   t.locator('#runlist label').filter(has=t.get_by_text(name,exact=True)).click()
  def option(field,text):
@@ -118,7 +118,7 @@ with sync_playwright() as p:
  assert '16 mo' in t.inner_text('#runGraph')
  t.click('[data-field=start][data-schedule="2017-RaAc_9"]')
  t.click('#multiRuns')
- count('#runlist input[type=checkbox]',71)
+ count('#runlist input[type=checkbox]',73)
  t.click('[data-schedule="2017-RaAc_16"]')
  count('.treatmentStart',2)
  count('#runlist input:checked',1)
@@ -296,7 +296,7 @@ with sync_playwright() as p:
  t.click('#clearRuns')
  paths(0)
  t.select_option('#sourceFilter','other')
- count('#runlist input',10)
+ count('#runlist input',12)
  t.fill('#runSearch','sema')
  count('#runlist input',1)
  t.locator('#runlist input').check()
@@ -325,10 +325,10 @@ with sync_playwright() as p:
    chooseAll('#runlist input:not(:checked)')
    chooseAll('[data-schedule][aria-pressed=false]')
  }""")
- count('#runlist input:checked',71)
- count('#readings tbody tr .dropRun',202+extra)
- count('#feedingContext [data-mass]',10+extra)
- count('#feedingContext .studyplot',13+extra)
+ count('#runlist input:checked',73)
+ count('#readings tbody tr .dropRun',210+extra)
+ count('#feedingContext [data-mass]',12+extra)
+ count('#feedingContext .studyplot',15+extra)
  assert 'different cohort' in t.inner_text('#feedingContext')
  assert not t.evaluate("""()=>/NaN|undefined/.test(document.querySelector('#runGraph').innerHTML+document.querySelector('#readings').innerText)""")
  t.select_option('#runWeight','1')
@@ -350,5 +350,5 @@ with sync_playwright() as p:
    t.click('#finishRuns')
    count('#runlist label:visible',0)
  assert not errors,errors
- print('Passed all four sex views, shared controls, 4 quartiles, day 600, 108 public mouse schedules, 269 worm comparisons, 10 widths.')
+ print('Passed all four sex views, shared controls, 4 quartiles, day 600, 114 public mouse schedules, 269 worm comparisons, 10 widths.')
  b.close()

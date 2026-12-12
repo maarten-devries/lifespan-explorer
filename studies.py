@@ -163,6 +163,73 @@ add('azdcel','AZD-8055 + celastrol','Mitchell et al. · Preprint','2026 · UM-HE
     'Chow','Free feeding. Female controls lived 813 days versus 883 historically at this site. The unadjusted female log-rank p changed from 0.019 to 0.058 when the tissue-collection cohort was excluded. The plotted medians use Table 1. No linked weights.',
     group='azdcel',search='preprint AZD8055 Mitchell')
 
+# Borch Jensen seminar. Read the published steps, never infer animals from them.
+# Ocampo Fig. 4B has two genotype-matched comparisons. The four-factor-negative
+# littermates are a check on doxycycline, not another reprogramming experiment.
+ocampo='https://pmc.ncbi.nlm.nih.gov/articles/PMC5679279/#F4'
+def weekly(n,points):
+    return trace(n,[(round(age*7),value) for age,value in points])
+
+def relative(values):
+    return [[i+6,v] for i,v in enumerate(values)]
+
+for key,variant,genotype,ctrl,active,weights in [
+    ('oskm','OSKM','LAKI 4F',
+     weekly(18,[(6,100),(11.4,94),(14.7,89),(16.4,83),(16.7,78),(16.9,67),(17.1,61),(17.4,56),(18.1,50),(18.6,44),(18.8,39),(19.4,33),(21,28),(22.7,22),(22.9,17),(23.1,11),(24,6),(24.7,0)]),
+     weekly(15,[(6,100),(18.7,93),(19.4,87),(20.1,80),(21.4,73),(22.9,67),(23.9,53),(24.3,47),(25.1,40),(26.6,33),(26.9,20),(27.9,13),(29.1,7),(29.4,0)]),
+     [[100,104,104,102,99,97,94,91,88,83,80,77,74,72,67,65,65,60],
+      [100,104,104,104,105,103,100,99,95,92,88,85,82,80,78,76,73,71,70,68,66,66]]),
+    ('dox-only','No OSKM cassette','LAKI',
+     weekly(20,[(6,100),(11.4,95),(12.1,90),(13,85),(13.9,79),(14.9,74),(15.1,63),(16.1,58),(16.6,53),(16.7,47),(17.1,37),(17.7,32),(17.9,21),(18,16),(18.1,11),(18.6,5),(21.1,0)]),
+     weekly(13,[(6,100),(8.6,92),(14.1,85),(14.9,77),(15,69),(15.6,62),(15.9,54),(16,46),(16.4,38),(16.6,31),(16.7,23),(17.4,15),(17.6,8),(22.2,0)]),
+     [[100,99,97,96,94,92,88,86,84,80,75,73,67,58],
+      [100,102,101,98,93,90,88,84,82,77,75,74,72,67,58]])]:
+    induced=key=='oskm'
+    add(key,'Partial reprogramming','Ocampo et al.','2016 · Progeria · '+genotype+' · 8 wk',variant,
+        ocampo,[56,'8 wk'],{'p':[ctrl,active]},genotype+' · No doxycycline',
+        ('Fig. 4B compares LAKI 4F mice with and without cyclic activation of Oct4, Sox2, Klf4 and Myc. '
+         if induced else 'Fig. 4B checks doxycycline alone in LAKI mice lacking the four-factor cassette. No lifespan benefit was reported. ')+
+        'These mice carried the Lmna G609G progeria mutation. Food was freely available.',
+        group='ocampo',search='OSKM Yamanaka Oct4 Pou5f1 Sox2 Klf4 c-Myc Lmna LAKI progeroid partial reprogramming doxycycline',
+        mass={'p':[relative(a) for a in weights]},massUnit='weeks',massNote='Fig. 4A shows weight relative to the six-week baseline. Individual weight and survival records are unavailable.',
+        displayTitle='Partial reprogramming' if induced else 'Doxycycline alone',
+        studyNote='Progeria model · '+('Only mice with accelerated aging were tested for lifespan.' if induced else 'No reprogramming factors were activated in this comparison.'))
+
+# Baker 2016 Fig. 2b,c. Only ATTAC vs ATTAC. The C57 +AP wild types in c
+# are a separate check on the drug. Their 626 and 713 d medians are not controls.
+clearance='Senescent cell clearance'
+senescent='INK-ATTAC p16 Ink4a Cdkn2a AP20187 senolysis senolytic senescence Baker clearance'
+baker='https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2'
+add('attac-mix',clearance,'Baker et al.','2016 · Mixed background · 12 mo','2016 · Mixed',baker,[365,'12 mo'],{
+    'm':[trace(31,[(365,100),(380,93),(392,90),(405,87),(432,84),(452,80),(470,77),(489,74),(510,71),(511,68),(521,65),(522,61),(540,58),(591,55),(615,52),(623,48),(626,42),(652,39),(668,36),(670,33),(685,30),(702,23),(765,17),(929,6),(936,0)],623),
+         trace(22,[(365,100),(442,95),(478,91),(501,86),(523,80),(609,75),(636,70),(723,66),(744,60),(752,52),(769,45),(797,40),(828,36),(850,31),(908,30),(929,25),(955,20),(958,10),(1000,8),(1042,5)],769)],
+    'f':[trace(26,[(365,100),(406,96),(426,91),(499,87),(501,83),(556,78),(562,73),(585,67),(588,62),(604,56),(621,51),(647,45),(659,39),(716,33),(756,27),(805,20),(810,13),(846,7),(947,0)],647),
+         trace(37,[(365,100),(500,98),(536,96),(579,93),(598,87),(634,83),(672,80),(710,78),(724,71),(760,67),(768,59),(794,53),(833,51),(838,48),(844,43),(850,35),(882,30),(908,26),(947,23),(953,14),(967,6),(981,0)],838)]
+    },'ATTAC · Vehicle','Mixed C57BL/6 × 129Sv × FVB mice ate freely on 9% fat chow. Both arms carried INK-ATTAC. The study reported a 27% increase in pooled median lifespan (624 to 793 days).',
+    group='attac',search=senescent,studyNote='Mixed background · Fig. 2b. The intervention removed a subset of p16-positive cells.')
+add('attac-b6',clearance,'Baker et al.','2016 · C57BL/6J · 12 mo','2016 · C57BL/6J',baker,[365,'12 mo'],{
+    'm':[trace(31,[(365,100),(432,96),(461,92),(474,89),(477,86),(494,83),(504,79),(510,76),(541,69),(542,67),(555,64),(562,60),(589,57),(602,53),(624,47),(652,43),(694,40),(708,37),(718,33),(722,30),(795,26),(840,23),(845,20),(848,16),(863,13),(882,10),(918,6),(1078,6)],624),
+         trace(25,[(365,100),(579,96),(676,91),(695,84),(729,80),(747,73),(767,66),(792,61),(812,53),(843,49),(865,42),(872,35),(882,27),(898,20),(917,13),(938,6),(1031,0)],843)],
+    'f':[trace(27,[(365,100),(393,96),(492,91),(533,87),(559,84),(562,80),(578,77),(594,73),(622,70),(636,66),(680,63),(685,59),(696,56),(711,52),(747,49),(752,45),(755,42),(761,38),(793,35),(807,31),(813,28),(831,24),(849,21),(857,17),(863,14),(885,10),(948,7),(973,3),(988,0)],747),
+         trace(26,[(365,100),(596,95),(633,91),(668,87),(703,83),(745,79),(779,75),(813,71),(830,63),(862,59),(871,51),(875,48),(885,44),(898,36),(911,29),(946,24),(956,16),(993,12),(1031,8),(1068,4),(1168,4)],875)]
+    },'ATTAC · Vehicle','C57BL/6J mice ate freely on 5% fat chow. Both arms carried INK-ATTAC. Pooled median survival rose 24% (699 to 866 days). Maximum lifespan did not increase significantly.',
+    group='attac',search=senescent,studyNote='Fig. 2c · The authors flagged unusually short survival in male C57BL/6J vehicle controls.')
+
+# Baker 2011 Supplementary Fig. 5d, two transgenic lines. No exact start
+# day or sex breakdown is given. The untreated mice of each line are controls.
+for line,c,t in [
+    (3,trace(18,[(0,100),(72,96),(93,88),(112,84),(150,80),(160,76),(167,72),(237,67),(318,56),(337,45),(354,34),(367,23),(372,11),(400,0)]),
+       trace(25,[(0,100),(34,94),(73,88),(150,76),(156,70),(207,65),(227,58),(232,53),(262,47),(309,41),(382,20),(457,0)])),
+    (5,trace(18,[(0,100),(32,96),(38,92),(43,88),(47,84),(51,83),(97,81),(105,78),(125,71),(135,67),(174,63),(203,58),(212,53),(233,49),(236,39),(298,19),(373,0)]),
+       trace(36,[(0,100),(47,94),(104,83),(119,78),(144,72),(160,67),(167,61),(199,56),(232,50),(327,40),(334,27),(354,13),(393,13)]))]:
+    tag='ATTAC-'+str(line)
+    add('bubr1-'+str(line),clearance,'Baker et al.','2011 · BubR1 hypomorph · '+tag,'2011 · '+tag,
+        'https://static-content.springer.com/esm/art%3A10.1038%2Fnature10600/MediaObjects/41586_2011_BFnature10600_MOESM82_ESM.pdf#page=5',
+        [None,'Weaning'],{'p':[c,t]},tag+' · Untreated',
+        'Supplementary Fig. 5d compares each BubR1 hypomorphic line with untreated mice of the same line. Clearance delayed several disorders. The authors found little overall survival benefit. Feeding conditions were not specified.',
+        group='attac',search=senescent+' Bub1b BubR1 hypomorphic progeroid',sexUnknown=True,
+        studyNote='Accelerated aging · Treatment began at weaning. The figure does not specify age in days or give separate curves by sex.')
+
 for r in studies:
     for arm in r['arms'].values():
         for a in arm['full']:
@@ -176,5 +243,5 @@ with open('studies.csv','w',newline='') as f:
         for sex,arm in r['arms'].items():
             for i,a in enumerate(arm['full']):
                 src='figure estimate' if a.get('approx') else 'individual outcomes'
-                out.writerow([r['id'],'C. elegans' if sex=='w' else 'mouse',r['title'],r['variant'],dict(w='',m='male',f='female',p='pooled')[sex],
-                              'intervention' if i else arm['control'],a['n'],a['m'],src,'published table' if a.get('reported') else src,r['link']])
+                out.writerow([r['id'],'C. elegans' if sex=='w' else 'mouse',r.get('displayTitle',r['title']),r['variant'],'unspecified' if r.get('sexUnknown') else dict(w='',m='male',f='female',p='pooled')[sex],
+                              'intervention' if i else arm['control'],a['n'],a['m'],src,('figure label' if r.get('group')=='attac' else 'published table') if a.get('reported') else src,r['link']])

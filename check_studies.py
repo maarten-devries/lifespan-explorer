@@ -13,7 +13,18 @@ with sync_playwright() as p:
     t.goto(url)
     t.wait_for_selector('#runGraph svg')
     studies=t.evaluate('additionalStudies')
-    assert len(studies)>=18
+    assert len(studies)>=24
+    by_id={r['id']:r for r in studies}
+    assert by_id['oskm']['marker']==[56,'8 wk']
+    assert by_id['oskm']['arms']['p']['control']!=by_id['dox-only']['arms']['p']['control']
+    assert [a['n'] for a in by_id['oskm']['arms']['p']['full']]==[18,15]
+    assert [(a['n'],a['m']) for a in by_id['attac-b6']['arms']['m']['full']]==[(31,624),(25,843)]
+    for title,default_id,variants in [('Partial reprogramming','oskm',2),('Senescent cell clearance','attac-mix',4)]:
+        entry=t.locator('#runlist label').filter(has_text=title)
+        assert entry.count()==1
+        entry.click()
+        assert by_id[default_id]['info'] in t.inner_text('#readings')
+        assert t.locator('[data-schedule]').count()==variants
     for worm in (False,True):
         if worm:
             t.click('#wormView')
@@ -29,7 +40,11 @@ with sync_playwright() as p:
             for a in r['arms'].values():
                 assert a['control'] in txt,(a['control'],txt)
                 for arm in a['full']:assert str(arm['m'])+' d' in txt,(arm['m'],txt)
-            assert int(t.locator('.treatmentStart').first.get_attribute('data-day'))==r['marker'][0]
+            mark=t.locator('.treatmentStart').first
+            if r['marker'][0] is None:
+                assert mark.get_attribute('data-day') is None and 'Weaning' in mark.text_content()
+            else:
+                assert int(mark.get_attribute('data-day'))==r['marker'][0]
             assert t.locator('[data-path]').count()==2*len(r['arms'])
             assert not any(x in t.inner_text('#main') for x in ['undefined','NaN'])
             if r.get('mass'):

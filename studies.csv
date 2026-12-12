@@ -41,3 +41,19 @@ azdcel,mouse,AZD-8055 + celastrol,20 + 8 ppm,female,Chow,112,813,figure estimate
 azdcel,mouse,AZD-8055 + celastrol,20 + 8 ppm,female,intervention,56,900,figure estimate,published table,https://www.biorxiv.org/content/10.64898/2026.11.30.770234v1
 azdcel,mouse,AZD-8055 + celastrol,20 + 8 ppm,male,Chow,129,872,figure estimate,published table,https://www.biorxiv.org/content/10.64898/2026.11.30.770234v1
 azdcel,mouse,AZD-8055 + celastrol,20 + 8 ppm,male,intervention,63,829,figure estimate,published table,https://www.biorxiv.org/content/10.64898/2026.11.30.770234v1
+oskm,mouse,Partial reprogramming,OSKM,pooled,LAKI 4F · No doxycycline,18,127,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC5679279/#F4
+oskm,mouse,Partial reprogramming,OSKM,pooled,intervention,15,170,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC5679279/#F4
+dox-only,mouse,Doxycycline alone,No OSKM cassette,pooled,LAKI · No doxycycline,20,117,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC5679279/#F4
+dox-only,mouse,Doxycycline alone,No OSKM cassette,pooled,intervention,13,112,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC5679279/#F4
+attac-mix,mouse,Senescent cell clearance,2016 · Mixed,male,ATTAC · Vehicle,31,623,figure estimate,figure label,https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2
+attac-mix,mouse,Senescent cell clearance,2016 · Mixed,male,intervention,22,769,figure estimate,figure label,https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2
+attac-mix,mouse,Senescent cell clearance,2016 · Mixed,female,ATTAC · Vehicle,26,647,figure estimate,figure label,https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2
+attac-mix,mouse,Senescent cell clearance,2016 · Mixed,female,intervention,37,838,figure estimate,figure label,https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2
+attac-b6,mouse,Senescent cell clearance,2016 · C57BL/6J,male,ATTAC · Vehicle,31,624,figure estimate,figure label,https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2
+attac-b6,mouse,Senescent cell clearance,2016 · C57BL/6J,male,intervention,25,843,figure estimate,figure label,https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2
+attac-b6,mouse,Senescent cell clearance,2016 · C57BL/6J,female,ATTAC · Vehicle,27,747,figure estimate,figure label,https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2
+attac-b6,mouse,Senescent cell clearance,2016 · C57BL/6J,female,intervention,26,875,figure estimate,figure label,https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2
+bubr1-3,mouse,Senescent cell clearance,2011 · ATTAC-3,unspecified,ATTAC-3 · Untreated,18,337,figure estimate,figure estimate,https://static-content.springer.com/esm/art%3A10.1038%2Fnature10600/MediaObjects/41586_2011_BFnature10600_MOESM82_ESM.pdf#page=5
+bubr1-3,mouse,Senescent cell clearance,2011 · ATTAC-3,unspecified,intervention,25,262,figure estimate,figure estimate,https://static-content.springer.com/esm/art%3A10.1038%2Fnature10600/MediaObjects/41586_2011_BFnature10600_MOESM82_ESM.pdf#page=5
+bubr1-5,mouse,Senescent cell clearance,2011 · ATTAC-5,unspecified,ATTAC-5 · Untreated,18,233,figure estimate,figure estimate,https://static-content.springer.com/esm/art%3A10.1038%2Fnature10600/MediaObjects/41586_2011_BFnature10600_MOESM82_ESM.pdf#page=5
+bubr1-5,mouse,Senescent cell clearance,2011 · ATTAC-5,unspecified,intervention,36,232,figure estimate,figure estimate,https://static-content.springer.com/esm/art%3A10.1038%2Fnature10600/MediaObjects/41586_2011_BFnature10600_MOESM82_ESM.pdf#page=5

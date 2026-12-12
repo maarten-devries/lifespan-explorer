@@ -25,11 +25,15 @@ To make a single offline file, run `python3 pack.py`. Open the resulting `Mouse 
 
 ## Interpret the curves
 
-The mouse picker groups 108 schedules into 71 interventions. The 93 ITP schedules appear under 62 interventions. Combination therapies have their own rows. The worm view contains 249 CITP comparisons and 20 additional comparisons, grouped in the picker by intervention and species.
+The mouse picker groups 114 schedules into 73 interventions. The 93 ITP schedules appear under 62 interventions. Combination therapies have their own rows. The worm view contains 249 CITP comparisons and 20 additional comparisons, grouped in the picker by intervention and species.
 
 Matching control labels indicate shared controls within a comparison. Different cohorts, sites, sexes, strains and start ages can have different baselines. The median is the first time survival reaches 50% or below, unless a study reports the median directly. Approximate readings from published figures are marked with ≈. The rankings are descriptive and do not account for uncertainty or differences between study designs.
 
 Weight groups compare animals at similar relative weights within their study arms. They cannot establish how an individual animal would have fared on another treatment. ITP mice had free access to food. Body weight alone cannot establish whether an intervention would also work under restricted feeding.
+
+Partial reprogramming includes the LAKI 4F progeria model and a separate doxycycline check in LAKI mice without the OSKM cassette. Survival and relative body weight are approximate readings from [Ocampo et al., Fig. 4B and 4A](https://pmc.ncbi.nlm.nih.gov/articles/PMC5679279/#F4). Tissue recovery and vision studies appear as context only.
+
+Senescent cell clearance includes two BubR1 hypomorphic lines from [Baker et al., 2011, Supplementary Fig. 5d](https://pmc.ncbi.nlm.nih.gov/articles/PMC3468323/) and two normally aging cohorts from [Baker et al., 2016, Fig. 2b–c](https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2). The 2011 start is recorded as weaning, with no exact day. The 2016 sex-specific medians come from the figure labels. The curves are approximate in both studies.
 
 ## Sources and rebuilding
 
