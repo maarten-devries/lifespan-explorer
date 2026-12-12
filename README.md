@@ -21,7 +21,7 @@ To make a single offline file, run `python3 pack.py`. Open the resulting `Mouse 
 
 ## Interpret the curves
 
-The mouse picker groups 101 schedules into 68 interventions. The 93 ITP schedules appear under 62 interventions. Combination therapies have their own rows. The worm view contains 249 CITP comparisons and nine additional comparisons, grouped in the picker by intervention and species.
+The mouse picker groups 108 schedules into 71 interventions. The 93 ITP schedules appear under 62 interventions. Combination therapies have their own rows. The worm view contains 249 CITP comparisons and 20 additional comparisons, grouped in the picker by intervention and species.
 
 Matching control labels indicate shared controls within a comparison. Different cohorts, sites, sexes, strains and start ages can have different baselines. The median is the first time survival reaches 50% or below, unless a study reports the median directly. Approximate readings from published figures are marked with ≈. The rankings are descriptive and do not account for uncertainty or differences between study designs.
 
@@ -37,6 +37,10 @@ The checked-in JavaScript data files contain derived curves and summary statisti
 | `outside.py` | [Semaglutide](https://www.nature.com/articles/s41586-026-10940-7), [anti-IL-11](https://www.nature.com/articles/s41586-024-07701-9), [early swimming](https://www.nature.com/articles/s41467-025-61443-4), [dietary restriction](https://www.nature.com/articles/s41586-024-08026-3) |
 | `comparisons.py` | [CITP Data Portal](https://citpaging.org/portal/info), [Snell dwarf mice](https://pmc.ncbi.nlm.nih.gov/articles/PMC34422/) and weight groups for caloric restriction |
 | `worm_studies.py` | Additional worm mutants and drug experiments, with workbook references and coordinates for approximate figure traces |
+| `studies.py` · Mice | [Diet switches](https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/) · [MCAT](https://doi.org/10.1126/science.1106653) · [CaAKG](https://pmc.ncbi.nlm.nih.gov/articles/PMC8508957/) · [AZD-8055 + celastrol, preprint](https://doi.org/10.64898/2026.11.30.770234) |
+| `studies.py` · Worms | [mtON](https://www.nature.com/articles/s43587-022-00340-7) · [Dietary restriction and FCCP](https://pmc.ncbi.nlm.nih.gov/articles/PMC10400507/) · [Naltrexone](https://pmc.ncbi.nlm.nih.gov/articles/PMC11126937/) |
+
+The new mouse and naltrexone curves use approximate figure readings. Published tabular medians take precedence where available. The dietary switch curves start with survivors at about 24 months. The AKG comparisons use age at death, including the time before dosing. The mtON and worm restriction curves use individual event records. The two supplementary AMPK contrasts use one combination arm and two comparators. The mtON Fig. 2B workbook gives 29 versus 20 days (+45%), while the supplementary table prints +40%. See [comparison-level sources](studies.csv).
 
 The [CITP](https://citpaging.org/portal/info) is supported by the NIA Division of Aging Biology under grants U01 AG045844, U01 AG045864, U01 AG045829 and U24 AG056052. Cite the original studies and consult the source providers' terms when reusing data.
 
@@ -49,6 +53,7 @@ python3 outside.py
 curl -fL https://citpaging.org/static/downloads/citp_all_lifespan.zip -o citp_all_lifespan.zip
 python3 comparisons.py citp_all_lifespan.zip studies-cache/drido_bodyweights_survival.csv
 python3 worm_studies.py worm-cache
+python3 studies.py studies-cache
 python3 pack.py
 ```
 
@@ -61,6 +66,7 @@ python3 -m pip install playwright
 python3 pack.py
 python3 check_runs.py
 python3 check_doses.py
+python3 check_studies.py
 python3 check_feeding.py
 python3 check.py 'Mouse lifespan.html'
 python3 check_outside.py

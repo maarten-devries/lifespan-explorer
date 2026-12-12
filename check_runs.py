@@ -12,6 +12,7 @@ with sync_playwright() as p:
  t.goto(url)
  t.wait_for_selector('#runGraph svg')
  t.evaluate('document.fonts.ready')
+ extra=t.evaluate('additionalStudies.length-18')
  def count(selector,n):
   observed=t.locator(selector).count()
   assert observed==n,(selector,n,observed,errors)
@@ -53,7 +54,7 @@ with sync_playwright() as p:
  count('#examples,#weightMetric,#picked,#studyNotes',0)
  count('#sexViews button',2)
  count('#sexViews button[aria-pressed=true]',2)
- count('#runlist input',68)
+ count('#runlist input',71)
  count('#runlist input[type=checkbox]',0)
  count('#runlist input:checked',1)
  paths(4)
@@ -61,7 +62,7 @@ with sync_playwright() as p:
  assert '9 mo' in t.inner_text('#runGraph')
  draw('single.png')
  titles=t.locator('#runlist strong').all_text_contents()
- assert len(titles)==len(set(titles))==68
+ assert len(titles)==len(set(titles))==71
  def mouse_row(name):
   t.locator('#runlist label').filter(has=t.get_by_text(name,exact=True)).click()
  def option(field,text):
@@ -117,7 +118,7 @@ with sync_playwright() as p:
  assert '16 mo' in t.inner_text('#runGraph')
  t.click('[data-field=start][data-schedule="2017-RaAc_9"]')
  t.click('#multiRuns')
- count('#runlist input[type=checkbox]',68)
+ count('#runlist input[type=checkbox]',71)
  t.click('[data-schedule="2017-RaAc_16"]')
  count('.treatmentStart',2)
  count('#runlist input:checked',1)
@@ -201,7 +202,7 @@ with sync_playwright() as p:
  t.click('#wormView')
  t.wait_for_selector('#wormType')
  paths(2)
- count('#runlist input',31)
+ count('#runlist input',34)
  count('#studyNotes,#picked,#noteTopic',0)
  assert t.input_value('#sourceFilter')=='C. elegans'
  count('#runlist input[type=checkbox]',0)
@@ -209,7 +210,7 @@ with sync_playwright() as p:
  count('#sexViews:visible',0)
  assert 'Day 60' in t.inner_text('#readings') and 'Inherited' in t.inner_text('#runGraph')
  assert '5.54' in t.inner_text('#runNotes')
- for val,n in [('mutant',8),('library',5),('drug',23),('citp',22),('all',31)]:
+ for val,n in [('mutant',8),('library',8),('drug',24),('citp',22),('all',34)]:
   t.select_option('#wormType',val)
   count('#runlist input',n)
  count('nav,.wormNav',0)
@@ -219,7 +220,7 @@ with sync_playwright() as p:
  assert t.locator('#runlist input').first.input_value()=='mg44'
  t.select_option('#wormSort','gain')
  draw('worms.png')
- for sp,n in [('C. elegans',31),('C. tropicalis',12),('C. briggsae',22),('all',65)]:
+ for sp,n in [('C. elegans',34),('C. tropicalis',12),('C. briggsae',22),('all',68)]:
   t.select_option('#sourceFilter',sp)
   count('#runlist input',n)
  t.select_option('#sourceFilter','C. elegans')
@@ -295,7 +296,7 @@ with sync_playwright() as p:
  t.click('#clearRuns')
  paths(0)
  t.select_option('#sourceFilter','other')
- count('#runlist input',6)
+ count('#runlist input',10)
  t.fill('#runSearch','sema')
  count('#runlist input',1)
  t.locator('#runlist input').check()
@@ -319,15 +320,15 @@ with sync_playwright() as p:
  # Render all schedules once, including each source and each sex-specific row.
  t.evaluate("""()=>{
    const chooseAll=selector=>{
-    for(let i=0;i<101&&document.querySelector(selector);i++)document.querySelector(selector).click()
+    for(let i=0;i<130&&document.querySelector(selector);i++)document.querySelector(selector).click()
    }
    chooseAll('#runlist input:not(:checked)')
    chooseAll('[data-schedule][aria-pressed=false]')
  }""")
- count('#runlist input:checked',68)
- count('#readings tbody tr .dropRun',192)
- count('#feedingContext [data-mass]',7)
- count('#feedingContext .studyplot',9)
+ count('#runlist input:checked',71)
+ count('#readings tbody tr .dropRun',202+extra)
+ count('#feedingContext [data-mass]',10+extra)
+ count('#feedingContext .studyplot',13+extra)
  assert 'different cohort' in t.inner_text('#feedingContext')
  assert not t.evaluate("""()=>/NaN|undefined/.test(document.querySelector('#runGraph').innerHTML+document.querySelector('#readings').innerText)""")
  t.select_option('#runWeight','1')
@@ -349,5 +350,5 @@ with sync_playwright() as p:
    t.click('#finishRuns')
    count('#runlist label:visible',0)
  assert not errors,errors
- print('Passed all four sex views, shared controls, 4 quartiles, day 600, 101 mouse runs, 258 worm runs, 10 widths.')
+ print('Passed all four sex views, shared controls, 4 quartiles, day 600, 108 public mouse schedules, 269 worm comparisons, 10 widths.')
  b.close()

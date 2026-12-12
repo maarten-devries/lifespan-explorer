@@ -1,0 +1,43 @@
+id,species,intervention,comparison,sex,arm,n,median_days,curve_source,median_source,study
+mton,C. elegans,mtON,Standard light,,Light only,87,20,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00340-7
+mton,C. elegans,mtON,Standard light,,intervention,53,29,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00340-7
+mton-low,C. elegans,mtON,Low light,,Low light only,90,20,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00340-7
+mton-low,C. elegans,mtON,Low light,,intervention,90,22,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00340-7
+mton-fccp,C. elegans,mtON,Add FCCP,,Active mtON,43,28,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00340-7
+mton-fccp,C. elegans,mtON,Add FCCP,,intervention,61,21,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00340-7
+mton-ampk,C. elegans,mtON,Add mtON to AMPK,,Active AMPK,47,23,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00340-7
+mton-ampk,C. elegans,mtON,Add mtON to AMPK,,intervention,55,34,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00340-7
+mton-alone,C. elegans,mtON,Add AMPK to mtON,,Active mtON,55,26,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00340-7
+mton-alone,C. elegans,mtON,Add AMPK to mtON,,intervention,55,34,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00340-7
+drworm00,C. elegans,Dietary restriction,Food withdrawal,,Fed N2,161,19,individual outcomes,individual outcomes,https://pmc.ncbi.nlm.nih.gov/articles/PMC10400507/#Fig2
+drworm00,C. elegans,Dietary restriction,Food withdrawal,,intervention,116,24,individual outcomes,individual outcomes,https://pmc.ncbi.nlm.nih.gov/articles/PMC10400507/#Fig2
+drworm01,C. elegans,Dietary restriction,Food withdrawal + FCCP,,Fed N2 + FCCP,158,18,individual outcomes,individual outcomes,https://pmc.ncbi.nlm.nih.gov/articles/PMC10400507/#Fig2
+drworm01,C. elegans,Dietary restriction,Food withdrawal + FCCP,,intervention,90,17,individual outcomes,individual outcomes,https://pmc.ncbi.nlm.nih.gov/articles/PMC10400507/#Fig2
+drworm10,C. elegans,Dietary restriction,eat-2,,Wild type,95,20,individual outcomes,individual outcomes,https://pmc.ncbi.nlm.nih.gov/articles/PMC10400507/#Fig2
+drworm10,C. elegans,Dietary restriction,eat-2,,intervention,159,25,individual outcomes,individual outcomes,https://pmc.ncbi.nlm.nih.gov/articles/PMC10400507/#Fig2
+drworm11,C. elegans,Dietary restriction,eat-2 + FCCP,,Wild type + FCCP,88,20,individual outcomes,individual outcomes,https://pmc.ncbi.nlm.nih.gov/articles/PMC10400507/#Fig2
+drworm11,C. elegans,Dietary restriction,eat-2 + FCCP,,intervention,216,22,individual outcomes,individual outcomes,https://pmc.ncbi.nlm.nih.gov/articles/PMC10400507/#Fig2
+ntx-low,C. elegans,Naltrexone,2.5 μM,,Water vehicle,880,17,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC11126937/
+ntx-low,C. elegans,Naltrexone,2.5 μM,,intervention,880,20,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC11126937/
+ntx-high,C. elegans,Naltrexone,50 μM,,Water vehicle,120,20,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC11126937/
+ntx-high,C. elegans,Naltrexone,50 μM,,intervention,120,20,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC11126937/
+hahn-in,mouse,Diet switch,Free → restricted,female,Always free-fed,157,885,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
+hahn-in,mouse,Diet switch,Free → restricted,female,intervention,157,930,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
+hahn-out,mouse,Diet switch,Restricted → free,female,Restricted from 12 wk,190,1150,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
+hahn-out,mouse,Diet switch,Restricted → free,female,intervention,194,1070,figure estimate,figure estimate,https://pmc.ncbi.nlm.nih.gov/articles/PMC6861129/#F1
+mcat4033,mouse,Mitochondrial catalase,Line 4033,pooled,WT littermates · 4033,44,785,figure estimate,figure estimate,https://doi.org/10.1126/science.1106653
+mcat4033,mouse,Mitochondrial catalase,Line 4033,pooled,intervention,20,944,figure estimate,figure estimate,https://doi.org/10.1126/science.1106653
+mcat4403,mouse,Mitochondrial catalase,Line 4403,pooled,WT littermates · 4403,58,791,figure estimate,figure estimate,https://doi.org/10.1126/science.1106653
+mcat4403,mouse,Mitochondrial catalase,Line 4403,pooled,intervention,42,944,figure estimate,figure estimate,https://doi.org/10.1126/science.1106653
+caakg1,mouse,α-Ketoglutarate,CaAKG · Cohort 1,female,Chow · Cohort 1,24,876,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC8508957/
+caakg1,mouse,α-Ketoglutarate,CaAKG · Cohort 1,female,intervention,20,932,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC8508957/
+caakg1,mouse,α-Ketoglutarate,CaAKG · Cohort 1,male,Chow · Cohort 1,24,955,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC8508957/
+caakg1,mouse,α-Ketoglutarate,CaAKG · Cohort 1,male,intervention,22,995,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC8508957/
+caakg2,mouse,α-Ketoglutarate,CaAKG · Cohort 2,female,Chow · Cohort 2,23,847,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC8508957/
+caakg2,mouse,α-Ketoglutarate,CaAKG · Cohort 2,female,intervention,23,875,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC8508957/
+caakg2,mouse,α-Ketoglutarate,CaAKG · Cohort 2,male,Chow · Cohort 2,24,812,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC8508957/
+caakg2,mouse,α-Ketoglutarate,CaAKG · Cohort 2,male,intervention,23,847,figure estimate,published table,https://pmc.ncbi.nlm.nih.gov/articles/PMC8508957/
+azdcel,mouse,AZD-8055 + celastrol,20 + 8 ppm,female,Chow,112,813,figure estimate,published table,https://www.biorxiv.org/content/10.64898/2026.11.30.770234v1
+azdcel,mouse,AZD-8055 + celastrol,20 + 8 ppm,female,intervention,56,900,figure estimate,published table,https://www.biorxiv.org/content/10.64898/2026.11.30.770234v1
+azdcel,mouse,AZD-8055 + celastrol,20 + 8 ppm,male,Chow,129,872,figure estimate,published table,https://www.biorxiv.org/content/10.64898/2026.11.30.770234v1
+azdcel,mouse,AZD-8055 + celastrol,20 + 8 ppm,male,intervention,63,829,figure estimate,published table,https://www.biorxiv.org/content/10.64898/2026.11.30.770234v1

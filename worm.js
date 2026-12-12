@@ -1,6 +1,7 @@
 const wormPaper=(id,label)=>`<a href="${wormStudies.rows.find(r=>r.library===id).link}">${label} ↗</a>`
 function wormNotes(rows){
  const notes=[],has=id=>rows.some(r=>r.id===id)
+ for(const note of new Set(rows.map(r=>r.context).filter(Boolean)))notes.push(note)
  if(rows.some(r=>r.pair[0].approx&&!r.pair[0].reported))notes.push('≈ marks readings from published survival curves.')
  if(has('mg44'))notes.push('The F₂ <i>age-1(mg44)</i> mutants developed slowly. The <a href="https://doi.org/10.1111/j.1474-9726.2007.00348.x">original study ↗</a> reported nearly tenfold longer median adult life at 20 °C. The plotted cohort is one example.')
  const chen=rows.filter(r=>r.group==='Chen 1A')

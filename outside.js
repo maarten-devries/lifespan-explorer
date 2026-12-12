@@ -34,7 +34,7 @@ const styleLine=(j)=>'stroke="'+inkLines[j]+'" stroke-width="2.3" fill="none" st
 function seriesTag(label,i){
  return `<span class="trace" style="color:${inkLines[i]}"><svg viewBox="0 0 25 4" width="25" height="4" aria-hidden="true"><path d="M0 2H25" ${styleLine(i)}/></svg>${label}</span>`
 }
-function plotStudy(series,xt,yt,weight=false,band=false){
+function plotStudy(series,xt,yt,weight=false,band=false,unit="Day"){
  const large=band&&window.innerWidth>680
  const width=large?670:450,height=large?325:256,L=46,R=width-10,T=14,B=height-36
  const x=d=>L+(R-L)*(d-xt[0])/(xt.at(-1)-xt[0]), y=v=>B-(B-T)*(v-yt[0])/(yt.at(-1)-yt[0])
@@ -56,7 +56,7 @@ function plotStudy(series,xt,yt,weight=false,band=false){
    dom+='<path d="'+step(s.p)+'" '+styleLine(i)+'/>'+ `<circle cx="${x(s.m)}" cy="${y(50)}" r="4.5" fill="${inkLines[i]}" stroke="white"><title>Median ${Math.round(s.m)} days</title></circle>`
   }else{
    dom+='<path d="M'+s.map(([d,v])=>x(d)+','+y(v)).join('L')+'" '+styleLine(i)+'/>'
-   dom+=s.map(([d,v,n])=>`<circle cx="${x(d)}" cy="${y(v)}" r="${s.length>12?2.6:4}" fill="${inkLines[i]}"><title>Day ${d} · ${v.toFixed(1)} g · n = ${n}</title></circle>`).join('')
+   dom+=s.map(([d,v,n])=>`<circle cx="${x(d)}" cy="${y(v)}" r="${s.length>12?2.6:4}" fill="${inkLines[i]}"><title>${unit} ${d} · ${v.toFixed(1)} g · ${n==null?'Figure estimate':'n = '+n}</title></circle>`).join('')
   }
  })
  return `<svg class="studyplot" viewBox="0 0 ${width} ${height}" role="img" aria-label="${weight?'Mean body weight in grams':'Percent surviving'} by age in days">${dom}</svg>`
@@ -164,9 +164,29 @@ function feedingContext(lines){
   groups.get(l.run).push(l)
  }
  const items=[]
+ const seen=new Set(),described=new Set()
  if(lines.length>outsideLines.length)items.push('<p><b>ITP</b> · All groups had free access to food.</p>')
  for(const [run,curves] of groups){
   const title=`<a href="${run.link}" target="_blank" rel="noopener">${run.title} ↗</a>`
+  if(run.author){
+   const key=run.group==='akg'?run.group:run.id
+   if(seen.has(key))continue
+   seen.add(key)
+   const text=run.group==='akg'?'CaAKG':run.variant
+   const caption=described.has(run.context)?'':`<p><b>${title}</b> · ${run.context}</p>`
+   described.add(run.context)
+   const mass=run.mass?curves.filter(l=>run.mass[l.s]).map(l=>{
+    const months=run.massUnit==='months'
+    const xt=months?[5,10,14,18,22,26]:run.group==='akg'?[540,630,720,810,900]:[125,300,475,650,825,1000]
+    return `<figure><figcaption>${l.s==='m'?'Male':'Female'} · Age in ${months?'months':'days'}</figcaption>
+      <div class="tracekey">${seriesTag(l.r.control.split(' · ')[0],0)}${seriesTag(text,1)}</div>
+      ${plotStudy(run.mass[l.s],xt,[20,30,40,50,60],true,false,months?"Month":"Day")}</figure>`
+   }).join(''):''
+   items.push(`<div>${caption}
+     ${mass?`<details data-mass="${run.id}"><summary>${text} · Mean body weight over time</summary><div class="massPlots">${mass}</div>
+     <small>Approximate group means read from the figure. ${run.massNote||'Individual weights cannot be linked to these survival curves.'}</small></details>`:''}</div>`)
+   continue
+  }
   const intro=`<b>${title}</b> · ${diets[run.id]}`
   if(run.id==='snell'){
    items.push(`<p>${intro} <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC34422/#F5">Fig. 5</a> reports weights for a different cohort. We cannot link those weights to the mice in this curve.</p>`)

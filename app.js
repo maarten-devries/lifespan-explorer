@@ -163,8 +163,9 @@ function openDetail(topic){
 }
 function route(){
  if(dialog.open)dialog.close()
- const page=location.hash.slice(1)
- runs(['worms','nad','worm-library'].includes(page)?'worms':'runs')
+ const [page,params]=location.hash.slice(1).split('?')
+ const ids=new URLSearchParams(params).get('show')?.split(',')||[]
+ runs(['worms','nad','worm-library'].includes(page)?'worms':'runs',ids)
  if(Object.hasOwn(mouseDetails,page))openDetail(page)
  else window.scrollTo(0,0)
 }
