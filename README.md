@@ -1,6 +1,6 @@
 # Lifespan Explorer
 
-A Weights & Biases (W&B)–style explorer for comparing lifespan plots across interventions. The focus is the NIA Interventions Testing Program (ITP), with selected examples from other mouse and worm studies.
+A Weights & Biases (W&B)–style explorer for comparing lifespan plots across interventions. The focus is the NIA Interventions Testing Program (ITP), with selected studies in mice, worms, fruit flies, dogs and rhesus macaques.
 
 Select runs to overlay survival curves and compare each intervention with its own controls. The explorer runs locally in a browser. All plotted data are included, with no server, account or API key required.
 
@@ -10,7 +10,7 @@ Select runs to overlay survival curves and compare each intervention with its ow
 
 Download the [repository ZIP](https://github.com/maarten-devries/lifespan-explorer/archive/refs/heads/main.zip), extract it and open **index.html** in a modern browser. Keep the JavaScript and CSS files in the same folder.
 
-To make a single offline file, run `python3 pack.py`. Open the resulting `Mouse lifespan.html` to access both organisms. Following links to publications requires internet access.
+To make a single offline file, run `python3 pack.py`. Open the resulting `Mouse lifespan.html` to access all five organisms. Following links to publications requires internet access.
 
 ## Compare runs
 
@@ -18,6 +18,10 @@ To make a single offline file, run `python3 pack.py`. Open the resulting `Mouse 
 - **Worms** — choose a compound or mutant. Select a strain and dose, or use **All doses** to plot the available concentrations for that strain.
 - **Effect size** — sort by change in median lifespan in days or percent. Each row ranks the displayed schedule against its own control. With multiple schedules selected, the row shows the most recently selected active schedule or the first remaining schedule. When both mouse sexes are displayed, the ranking selector chooses which sex to sort by.
 - **Body weight** — use the six-month weight filter where available. Figure 3 compares pooled male outcomes for 14 single compounds. Non-ITP runs include feeding conditions and group weight plots where available.
+- **Flies** — compare 30 female Drosophila runs across eight interventions. Choose the experiment and genetic background above the plot. Links below the chart pair drug responses in wild type and insulin-like peptide mutants.
+- **Dogs** — the Labrador feeding trial has a matched control. The Dog Aging Project supplies observational survival by sex and size. The separate body-condition chart shows modeled medians within 12 breeds.
+- **Rhesus macaques** — choose the Wisconsin adult or NIA early or late cohort. The sidebar summarizes changes in median survival for each sex. Open the weight plots under the table for group means in kilograms.
+- **Genes and metabolism** — expand the section below the chart to jump to genetic experiments and distinguish them from drug targets.
 
 ## Interpret the curves
 
@@ -57,6 +61,15 @@ python3 studies.py studies-cache
 python3 pack.py
 ```
 
+## Flies, dogs and rhesus macaques
+
+Run `python3 animals.py DIRECTORY` with two public study files in that directory, then run `python3 pack.py`.
+
+- [Castillo-Quan et al., Dataset S1](https://pmc-oa-opendata.s3.amazonaws.com/PMC6800352.1/pnas.1913212116.sd01.xlsx) — keep the name `pnas.1913212116.sd01.xlsx`. Kaplan–Meier estimates use the workbook’s recorded ages, deaths and censors, with deaths first at a tied visit. The starvation challenge is excluded. In Fig. 2A the trametinib and lithium + rapamycin columns have inconsistent alive counts at several visits, so those two arms are omitted from this sheet. Both treatments have usable runs in other sheets. Compare each run with its own vehicle or genetic control. [Paper and genetic tests](https://pmc.ncbi.nlm.nih.gov/articles/PMC6800352/).
+- [Chiu et al., Dog Aging Project](https://github.com/dogagingproject/Dog-Aging-Project-Publication-Resources/tree/main/2026_chiu_factors_associated_with_longevity_in_companion_dog/data) — download `SurvivalData.csv`. Only aggregate curves are exported. The risk set includes dogs with first.age < event age ≤ last.age. Curves combine breed classes within sex and size and include right censoring. The all-size group overlaps the size-specific groups. Observations do not enter the intervention effect rankings.
+- [Kealy et al.](https://pubmed.ncbi.nlm.nih.gov/11991408/) and [Lawler et al., Figs. 1 and 2a](https://doi.org/10.1017/S0007114507871686) — approximate Labrador survival steps and selected annual weights, with published medians. [Salt et al., Table 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC6335446/) supplies predicted median ages conditional on survival to 9.5 years in a separate population of 50,787 dogs.
+- [Mattison et al.](https://doi.org/10.1038/ncomms14063) — approximate Fig. 1 survival steps and mean onset markers, Fig. 2a weight readings, Table 1 sample sizes and start ages, and Table 3 Kaplan–Meier medians. The plotted medians can differ slightly from crossings of the digitized curves. The NIA and Wisconsin studies differed in feeding, diet composition, enrollment ages and other features.
+
 ## Browser checks
 
 The checks use Playwright with locally installed Google Chrome. They work with the checked-in data without downloading the original studies.
@@ -65,6 +78,7 @@ The checks use Playwright with locally installed Google Chrome. They work with t
 python3 -m pip install playwright
 python3 pack.py
 python3 check_runs.py
+python3 check_animals.py
 python3 check_doses.py
 python3 check_studies.py
 python3 check_feeding.py

@@ -95,3 +95,47 @@ input:focus-visible,select:focus-visible,button:focus-visible {outline:2px solid
   .runhead #species {margin-bottom:0}
   .fighead h3 {font-size:22px}
 }
+
+.runhead {flex-wrap:wrap}
+.runpage [hidden]{display:none!important}
+#species button{white-space:nowrap}
+.flies .runsettings,.dogs .runsettings:has(#sexViews[hidden]){display:none}
+.geneIndex{margin-top:18px;padding:14px 0;border-top:2px solid;line-height:1.45}
+.geneIndex summary{font-weight:650;font-size:17px;cursor:pointer}
+.geneIndex>a{display:grid;grid-template-columns:34% 1fr;border-top:1px solid var(--line);padding:8px 0;text-decoration:none}
+.geneIndex>a:hover,.compareGenes a:hover{color:var(--t)}
+.geneIndex p{margin:12px 0;max-width:78ch}
+.compareGenes{display:flex;gap:5px 14px;flex-wrap:wrap;margin:10px 0}
+.compareGenes a{font-weight:600}
+.dogs #runlist,.macaques #runlist,.flies #runlist{height:auto;max-height:60vh}
+@media(max-width:920px){
+ .dogs #runlist,.macaques #runlist,.flies #runlist{max-height:none}
+ .geneIndex>a{grid-template-columns:1fr}
+}
+@media(max-width:670px){
+ #species{width:100%;margin-left:0}
+ #species button{flex:auto;padding:7px 3px}
+}
+.conditionKey{display:flex;align-items:baseline;gap:1em;margin:14px 0 8px}
+.conditionKey span,.ageBar span:first-child{color:var(--t)}
+.breedRows{display:grid;grid-template-columns:26% repeat(var(--n),1fr);font-variant-numeric:tabular-nums;font-size:13px}
+.breedRows>*{padding:8px 0;border-top:1px solid var(--line);align-content:center}
+.breedRows b:not(:first-child){text-align:center}
+.ageBar{margin:0 24px;position:relative}
+.ageBar i{position:absolute;top:50%;height:2px;background:var(--sub)}
+.ageBar span{font-weight:600;font-style:normal;position:absolute;right:100%;padding-right:6px;top:1px;transform:translateY(-50%)}
+.ageBar span+span{right:auto;left:100%;padding-left:6px}
+.ageBar span:after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;position:absolute;top:calc(50% - 3px);right:-3px}
+.ageBar span+span:after{right:auto;left:-3px}
+@media(max-width:560px){.breedRows{font-size:11px}.conditionKey{font-size:12px}.ageBar{margin:0 20px}}
+.cohortSummary{margin:20px 0 12px;padding:12px 0;border-block:2px solid}
+.cohortSummary>div,.cohortSummary button{display:grid;grid-template-columns:40% 30% 30%;text-align:center;align-items:center;padding:10px 0;font-size:13px}
+.cohortSummary button{width:100%;border:0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.cohortSummary button[aria-pressed=true]{background:var(--soft);font-weight:650}
+.cohortSummary span{position:relative;margin:0 4px}
+.cohortSummary span:first-child{text-align:left}
+.cohortSummary i{position:absolute;bottom:-6px;height:4px;background:var(--t)}
+.cohortSummary button span+span:after{content:"";position:absolute;left:50%;bottom:-8px;height:8px;width:1px;background:var(--ink)}
+.cohortSummary small{display:block;color:var(--sub);margin-top:12px;line-height:1.4}
+.macaques #mouseFilters,.dogs #mouseFilters{display:none}
+@media(max-width:920px){.macaques #runlist,.dogs #runlist{flex:none}#picker.editing{overflow:auto}}

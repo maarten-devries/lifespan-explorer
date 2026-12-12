@@ -34,12 +34,12 @@ const styleLine=(j)=>'stroke="'+inkLines[j]+'" stroke-width="2.3" fill="none" st
 function seriesTag(label,i){
  return `<span class="trace" style="color:${inkLines[i]}"><svg viewBox="0 0 25 4" width="25" height="4" aria-hidden="true"><path d="M0 2H25" ${styleLine(i)}/></svg>${label}</span>`
 }
-function plotStudy(series,xt,yt,weight=false,band=false,unit="Day"){
+function plotStudy(series,xt,yt,weight=false,band=false,unit="Day",massUnit="g"){
  const large=band&&window.innerWidth>680
  const width=large?670:450,height=large?325:256,L=46,R=width-10,T=14,B=height-36
  const x=d=>L+(R-L)*(d-xt[0])/(xt.at(-1)-xt[0]), y=v=>B-(B-T)*(v-yt[0])/(yt.at(-1)-yt[0])
  const txt=(x,y,t,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}">${t}</text>`
- let dom=yt.map(v=>`<path d="M${L} ${y(v)}H${R}" stroke="${v===50?'#8a8980':'#d9d6ca'}" ${v===50?'stroke-dasharray="3 3"':''}/>`+txt(L-6,y(v)+5,v+(weight?' g':'%'),'end')).join('')
+ let dom=yt.map(v=>`<path d="M${L} ${y(v)}H${R}" stroke="${v===50?'#8a8980':'#d9d6ca'}" ${v===50?'stroke-dasharray="3 3"':''}/>`+txt(L-6,y(v)+5,v+(weight?' '+massUnit:'%'),'end')).join('')
  dom+=xt.map((d,i)=>txt(x(d),B+21,d,i===0?'start':i===xt.length-1?'end':'middle')).join('')
  function step(p){
   let path='M'+x(p[0]).toFixed(2)+' '+y(p[1]/1000).toFixed(2)
@@ -56,10 +56,10 @@ function plotStudy(series,xt,yt,weight=false,band=false,unit="Day"){
    dom+='<path d="'+step(s.p)+'" '+styleLine(i)+'/>'+ `<circle cx="${x(s.m)}" cy="${y(50)}" r="4.5" fill="${inkLines[i]}" stroke="white"><title>Median ${Math.round(s.m)} days</title></circle>`
   }else{
    dom+='<path d="M'+s.map(([d,v])=>x(d)+','+y(v)).join('L')+'" '+styleLine(i)+'/>'
-   dom+=s.map(([d,v,n])=>`<circle cx="${x(d)}" cy="${y(v)}" r="${s.length>12?2.6:4}" fill="${inkLines[i]}"><title>${unit} ${d} · ${v.toFixed(1)} g · ${n==null?'Figure estimate':'n = '+n}</title></circle>`).join('')
+   dom+=s.map(([d,v,n])=>`<circle cx="${x(d)}" cy="${y(v)}" r="${s.length>12?2.6:4}" fill="${inkLines[i]}"><title>${unit} ${d} · ${v.toFixed(1)} ${massUnit} · ${n==null?'Figure estimate':'n = '+n}</title></circle>`).join('')
   }
  })
- return `<svg class="studyplot" viewBox="0 0 ${width} ${height}" role="img" aria-label="${weight?'Mean body weight in grams':'Percent surviving'} by age in days">${dom}</svg>`
+ return `<svg class="studyplot" viewBox="0 0 ${width} ${height}" role="img" aria-label="${weight?'Mean body weight in '+massUnit:'Percent surviving'} by age in ${unit.toLowerCase()}s">${dom}</svg>`
 }
 function compareITP(k){
  const itp=external.itp,ctrl=refKey(k),groups=[...external.sema.pair,itp[ctrl]]

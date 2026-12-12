@@ -165,7 +165,7 @@ function route(){
  if(dialog.open)dialog.close()
  const [page,params]=location.hash.slice(1).split('?')
  const ids=new URLSearchParams(params).get('show')?.split(',')||[]
- runs(['worms','nad','worm-library'].includes(page)?'worms':'runs',ids)
+ runs(['dogs','macaques','flies'].includes(page)?page:['worms','nad','worm-library'].includes(page)?'worms':'runs',ids)
  if(Object.hasOwn(mouseDetails,page))openDetail(page)
  else window.scrollTo(0,0)
 }
