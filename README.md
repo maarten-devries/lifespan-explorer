@@ -18,14 +18,14 @@ To make a single offline file, run `python3 pack.py`. Open the resulting `Mouse 
 - **Worms** — choose a compound or mutant. Select a strain and dose, or use **All doses** to plot the available concentrations for that strain.
 - **Effect size** — sort by change in median lifespan in days or percent. Each row ranks the displayed schedule against its own control. With multiple schedules selected, the row shows the most recently selected active schedule or the first remaining schedule. When both mouse sexes are displayed, the ranking selector chooses which sex to sort by.
 - **Body weight** — use the six-month weight filter where available. Figure 3 compares pooled male outcomes for 14 single compounds. Non-ITP runs include feeding conditions and group weight plots where available.
-- **Flies** — compare 30 female Drosophila runs across eight interventions. Choose the experiment and genetic background above the plot. Links below the chart pair drug responses in wild type and insulin-like peptide mutants.
+- **Flies** — compare 32 Drosophila runs across nine interventions. Choose the experiment and genetic background above the plot. Links below the chart pair drug responses in wild type and insulin-like peptide mutants.
 - **Dogs** — the Labrador feeding trial has a matched control. The Dog Aging Project supplies observational survival by sex and size. The separate body-condition chart shows modeled medians within 12 breeds.
 - **Rhesus macaques** — choose the Wisconsin adult or NIA early or late cohort. The sidebar summarizes changes in median survival for each sex. Open the weight plots under the table for group means in kilograms.
 - **Genes and metabolism** — expand the section below the chart to jump to genetic experiments and distinguish them from drug targets.
 
 ## Interpret the curves
 
-The mouse picker groups 114 schedules into 73 interventions. The 93 ITP schedules appear under 62 interventions. Combination therapies have their own rows. The worm view contains 249 CITP comparisons and 20 additional comparisons, grouped in the picker by intervention and species.
+The mouse picker groups 126 schedules into 83 interventions. The 93 ITP schedules appear under 62 interventions. Combination therapies have their own rows. The worm view contains 249 CITP comparisons and 25 additional comparisons, grouped in the picker by intervention and species.
 
 Matching control labels indicate shared controls within a comparison. Different cohorts, sites, sexes, strains and start ages can have different baselines. The median is the first time survival reaches 50% or below, unless a study reports the median directly. Approximate readings from published figures are marked with ≈. The rankings are descriptive and do not account for uncertainty or differences between study designs.
 
@@ -34,6 +34,18 @@ Weight groups compare animals at similar relative weights within their study arm
 Partial reprogramming includes the LAKI 4F progeria model and a separate doxycycline check in LAKI mice without the OSKM cassette. Survival and relative body weight are approximate readings from [Ocampo et al., Fig. 4B and 4A](https://pmc.ncbi.nlm.nih.gov/articles/PMC5679279/#F4). Tissue recovery and vision studies appear as context only.
 
 Senescent cell clearance includes two BubR1 hypomorphic lines from [Baker et al., 2011, Supplementary Fig. 5d](https://pmc.ncbi.nlm.nih.gov/articles/PMC3468323/) and two normally aging cohorts from [Baker et al., 2016, Fig. 2b–c](https://pmc.ncbi.nlm.nih.gov/articles/PMC4845101/#F2). The 2011 start is recorded as weaning, with no exact day. The 2016 sex-specific medians come from the figure labels. The curves are approximate in both studies.
+
+## Nature Aging
+
+Search for **Nature Aging** within a species to find these studies. This is a selection from 2022–2026. The search covered lifespan, life span and longevity in Europe PMC titles and abstracts, supplemented by searches of the journal. Only comparisons with a usable survival series are plotted.
+
+- [Iiams et al., Fig. 5](https://www.nature.com/articles/s43587-026-01129-8#Fig5) compares two nighttime feeding windows with freely fed mice. The curves follow the published figure and medians follow Supplementary Table 2. The [released weight records](https://doi.org/10.6084/m9.figshare.31894711) lack the exclusions used for the survival analysis. [Calubag et al., Fig. 6](https://www.nature.com/articles/s43587-026-01169-0#Fig6) includes censored animals and provides monthly weights in Fig. 1. Both weight charts average available measurements at each visit.
+- [Gkioni et al., Fig. 2](https://www.nature.com/articles/s43587-025-00876-4#Fig2) compares trametinib, intermittent rapamycin and their combination against shared controls. Approximate traces are read from the vector figure. Published percent changes appear alongside the chart.
+- Mouse workbooks also cover [alpelisib](https://www.nature.com/articles/s43587-022-00349-y#Fig1), [Salvia haenkei](https://www.nature.com/articles/s43587-024-00663-7#Fig1), [young plasma vesicles](https://www.nature.com/articles/s43587-024-00612-4#Fig1), [ginkgolide B](https://www.nature.com/articles/s43587-024-00802-0#Fig8), [SRSF1](https://www.nature.com/articles/s43587-026-01234-8#Fig6) and [vanadyl sulfate](https://www.nature.com/articles/s43587-026-01253-5#Fig1).
+- Worm workbooks cover [MIC](https://www.nature.com/articles/s43587-023-00524-9#Fig4) and [1-undecene](https://www.nature.com/articles/s43587-023-00467-1#Fig4). The three 1-undecene tabs repeat the same counts. Each genotype is included once.
+- [Wei et al., Fig. 1](https://www.nature.com/articles/s43587-024-00674-4#Fig1) supplies five-day survival counts in both sexes of flies. In the late-start cohort the median precedes the diet change, so median gain cannot describe the response to late treatment.
+
+`studies.py` calls `nature_aging.py`, which checks downloaded source files against SHA-256 hashes. The two vector figure datasets are checked in. To refresh them with PyMuPDF, run `python3 nature_figures.py DIRECTORY` with the two papers named as described in that script. The fly build downloads the Wei et al. workbook automatically.
 
 ## Sources and rebuilding
 

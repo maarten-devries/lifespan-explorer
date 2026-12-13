@@ -45,6 +45,13 @@ with sync_playwright() as p:
                 page.locator('[data-mass="'+d['id']+'"] summary').click()
                 assert 'kg' in text('[data-mass="'+d['id']+'"]')
         page.fill('#runSearch','')
+    page.click('[data-schedule=fly-met-43]')
+    assert 'before day 43' in text('#runNotes') and count('[data-path]')==4
+    page.click('#splitPanels')
+    assert count('#runGraph svg')==2
+    page.click('#splitPanels')
+    page.locator('#runlist input[value=fly-met-43]').wait_for(state='attached')
+    page.evaluate("location.hash='flies?show=fly4'")
     page.click('.compareGenes a:nth-child(2)')
     page.wait_for_selector('[data-schedule=fly26][aria-pressed=true]')
     assert count('[data-path]')==4

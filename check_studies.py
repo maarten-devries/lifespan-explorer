@@ -13,8 +13,15 @@ with sync_playwright() as p:
     t.goto(url)
     t.wait_for_selector('#runGraph svg')
     studies=t.evaluate('additionalStudies')
-    assert len(studies)>=24
+    assert len(studies)>=41
     by_id={r['id']:r for r in studies}
+    for s in 'mf':
+        def control(key):return by_id[key]['arms'][s]['full'][0]
+        assert control('trf8')==control('trf12')
+        assert control('gk-combo')==control('gk-tram')==control('gk-rapa')
+    assert [a['m'] for a in by_id['trf8']['arms']['m']['full']]==[818,916]
+    assert [a['m'] for a in by_id['valine']['arms']['m']['full']]==[777,959]
+    assert by_id['valine']['arms']['f']['full'][1]['c']==10
     assert by_id['oskm']['marker']==[56,'8 wk']
     assert by_id['oskm']['arms']['p']['control']!=by_id['dox-only']['arms']['p']['control']
     assert [a['n'] for a in by_id['oskm']['arms']['p']['full']]==[18,15]

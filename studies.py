@@ -12,6 +12,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.request import urlretrieve
 import openpyxl
+from nature_aging import load_studies
 
 cache = Path(sys.argv[1] if len(sys.argv)>1 else 'studies-cache')
 cache.mkdir(exist_ok=True, parents=True)
@@ -30,6 +31,9 @@ def workbook(name, article, number, sha):
 
 def km(sheets, col):
     outcomes = [(row[0],row[col]) for sheet in sheets for row in list(sheet.values)[1:] if row[col] is not None]
+    return estimate(outcomes)
+
+def estimate(outcomes):
     assert all(e in (0,1) and isinstance(d,(int,float)) for d,e in outcomes)
     counts = Counter(outcomes)
     risk = len(outcomes)
@@ -73,7 +77,7 @@ for key,variant,panel,sheet,cc,tc,control,context in [
   'This is the same combination cohort as the other S6B comparison, with mtON alone as reference. Neither comparison establishes synergy.')]:
     add(key,'mtON','Berry, Peleg et al.','2023 · Fig. '+panel+' · '+variant,variant,
         'https://www.nature.com/articles/s43587-022-00340-7',[1,'Day 1'],{'w':[km([sheet],cc),km([sheet],tc)]},
-        control,context,kind='Optogenetics',group='mton',search='shahaf mitochondrial membrane potential light AMPK FCCP retinal')
+        control,context,kind='Optogenetics',group='mton',search='Nature Aging shahaf mitochondrial membrane potential light AMPK FCCP retinal')
 
 # Berry et al., GeroScience. Each panel pools its three broods. Use the
 # corresponding fed or WT reference at the same FCCP exposure in each pair.
@@ -230,6 +234,8 @@ for line,c,t in [
         group='attac',search=senescent+' Bub1b BubR1 hypomorphic progeroid',sexUnknown=True,
         studyNote='Accelerated aging · Treatment began at weaning. The figure does not specify age in days or give separate curves by sex.')
 
+load_studies(cache,add,estimate,trace)
+
 for r in studies:
     for arm in r['arms'].values():
         for a in arm['full']:
@@ -244,4 +250,4 @@ with open('studies.csv','w',newline='') as f:
             for i,a in enumerate(arm['full']):
                 src='figure estimate' if a.get('approx') else 'individual outcomes'
                 out.writerow([r['id'],'C. elegans' if sex=='w' else 'mouse',r.get('displayTitle',r['title']),r['variant'],'unspecified' if r.get('sexUnknown') else dict(w='',m='male',f='female',p='pooled')[sex],
-                              'intervention' if i else arm['control'],a['n'],a['m'],src,('figure label' if r.get('group')=='attac' else 'published table') if a.get('reported') else src,r['link']])
+                              'intervention' if i else arm['control'],a['n'],a['m'],src,('figure label' if r.get('group')=='attac' or r['id']=='valine' else 'article text' if r['id'] in ('srsf1','vanadyl') else 'published table') if a.get('reported') else src,r['link']])

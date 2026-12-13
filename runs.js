@@ -2,7 +2,7 @@
 const runs = (() => {
  const palette=['var(--t)','#19668b','#26805a','#864790','#b4780c','#3844a1','#ac3760','#127e80']
  const initialMouse='2017-RaAc_9'
- const featured=[initialMouse,'sema','2015-rapa_hi_continuous','snell','oskm','attac-mix','dr20','il','swim']
+ const featured=[initialMouse,'sema','2015-rapa_hi_continuous','snell','oskm','attac-mix','trf8','valine','gk-combo','dr20','il','swim']
  const snellSource='https://pmc.ncbi.nlm.nih.gov/articles/PMC34422/#F1'
  const seriesName=s=>s==='u'?'Unspecified':s==='p'?'Pooled':s==='w'?'Worms':sexLabel(s)
  let wormSort='gain',wormType='all',mouseSort='featured',rankSex='m'
@@ -35,6 +35,10 @@ const runs = (() => {
    }else if(r.author&&!r.worm){
     r.groupTitle=r.title
     r.start=r.marker[0]==null?Infinity:r.marker[0]/30.4375
+    if(r.id==='gk-rapa'){
+     Object.assign(r,{start:6,dose:r.variant,cohort:2025,regimen:'alternate weeks'})
+     delete r.variant
+    }
    }else if(r.src==='dr'){
     const fasting=r.id.endsWith('D')
     r.groupTitle=fasting?'Intermittent fasting':'Caloric restriction'
@@ -88,7 +92,7 @@ const runs = (() => {
  }
  function describeGroup(r){
   const rows=seriesFor(r)
-  if(r.variant)return r.author+' · '+rows.length+(r.worm.kind==='Drug'?' doses':' comparisons')
+  if(r.variant)return r.author+' · '+rows.length+(r.worm.kind==='Drug'&&!r.strainSet?' doses':' comparisons')
   const n=new Set(rows.map(x=>x.worm.dose)).size
   const m=new Set(rows.map(x=>x.worm.strain)).size
   return [n+' dose'+(n===1?'':'s'),m+' strain'+(m===1?'':'s')].join(' · ')
@@ -149,7 +153,7 @@ const runs = (() => {
    if(study.arms.w){
     const {full,control}=study.arms.w
     r.worm={...study,species:'C. elegans',pair:full,ctrl:control,library:study.group,
-     strain:study.kind==='Drug'?'N2':study.title,dose:study.variant}
+     strain:study.strainSet?study.title:study.kind==='Drug'?'N2':study.title,dose:study.variant}
     register(r,'paper/'+study.group)
    }
    items.set(r.id,r)
@@ -345,12 +349,16 @@ const runs = (() => {
   const rows=[...new Set(lines.map(l=>l.run))]
   const notes=[]
   if(flies){
+   const diet=rows.find(r=>r.id.startsWith('fly-met-'))
+   if(diet)notes.push('<p>'+diet.context+' <a href="'+diet.link+'">Wei et al., Fig. 1 ↗</a></p>')
+   if(rows.some(r=>!r.id.startsWith('fly-met-'))){
    const targets=[['Lithium','sgg (GSK-3)'],['Rapamycin','Tor (mTORC1)'],['Trametinib','Dsor1 (MEK)']]
    const genes=targets.filter(([drug])=>rows.some(r=>r.title.includes(drug))).map(([drug,gene])=>drug+' → '+gene)
    if(genes.length)notes.push('<p><b>Drug targets</b> · '+genes.join(' / ')+'</p>')
    notes.push('<p><b>Genetic test</b> · In flies lacking <i>Ilp2</i>, <i>Ilp3</i> and <i>Ilp5</i>, lithium extended lifespan further. Rapamycin and trametinib showed no statistically significant additional benefit. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6800352/#fig01">Fig. 1D–F ↗</a></p>')
    notes.push('<div class="compareGenes">Compare wild type and mutant '+[['Lithium',22],['Rapamycin',25],['Trametinib',28]].map(([label,i])=>`<a href="#flies?show=fly${i},fly${i+1}">${label} ↗</a>`).join(' ')+'</div>')
    notes.push('<small>Female fruit flies on sugar–yeast–agar food. Medians use the first observation at or below 50% survival. <a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC6800352.1/pnas.1913212116.sd01.xlsx">Dataset S1 ↓</a></small>')
+   }
   }else{
    const shown=new Set()
    for(const r of rows){
@@ -401,7 +409,7 @@ const runs = (() => {
   const rows=seriesFor(run)
   const count=key=>new Set(rows.map(r=>r[key])).size
   const active=rows.filter(r=>chosen.has(r.id))
-  if(run.variant)return source(run)+' · '+run.info
+  if(run.variant||run.id==='gk-rapa')return source(run)+' · '+run.info
   if(ranked||query.trim()||active.length===1){
    const extra=run.regimen?' · '+run.regimen:''
    return source(run)+' · '+(run.itp?run.info+extra:run.dose+' · '+run.info)
@@ -448,7 +456,7 @@ const runs = (() => {
   const panel=$('#dosePanel')
   const groups=mouseRows(selected).filter(r=>seriesFor(r).length>1)
   panel.innerHTML=groups.map(current=>{
-   const rows=seriesFor(current)
+   const rows=seriesFor(current).filter(r=>chosen.has(r.id)||(scope==='itp'?r.itp:scope==='other'?!r.itp:true))
    const options=(field,label,choices,text)=>{
     const buttons=choices.map(r=>{
      const on=chosen.has(r.id)
@@ -457,13 +465,13 @@ const runs = (() => {
     return `<div class="scheduleOptions" role="group" aria-label="${label}"><span>${label}</span>${buttons}</div>`
    }
    if(current.variant){
-    const choices=rows.filter(r=>chosen.has(r.id)||(scope==='itp'?r.itp:scope==='other'?!r.itp:true))
+    const choices=rows
     const caption=current.group==='attac'?'Baker et al. · INK-ATTAC':current.author||'ITP'
-    return `<section class="scheduleSet" aria-label="${current.title}"><div class="scheduleName"><strong>${current.groupTitle}</strong><small>${caption}</small></div>${options('schedule',multi?'Compare':current.group==='ocampo'?'Comparison':current.observed?'Size':flies?'Run':years?'Cohort':'Study',choices,r=>r.variant)}</section>`
+    return `<section class="scheduleSet" aria-label="${current.title}"><div class="scheduleName"><strong>${current.groupTitle}</strong><small>${caption}</small></div>${options('schedule',multi?'Compare':current.group==='ocampo'?'Comparison':current.reference==='iiams'?'Window':current.observed?'Size':flies?'Run':years?'Cohort':'Study',choices,r=>r.variant)}</section>`
    }
    const unique=(all,key)=>[...new Set(all.map(r=>r[key]))]
    const starts=unique(rows,'start')
-   const doseLabel=current.itp?'Dose':current.id.endsWith('D')?'Fast':'Restriction'
+   const doseLabel=current.itp||current.author?'Dose':current.id.endsWith('D')?'Fast':'Restriction'
    let controls=''
    if(multi){
     controls=options('schedule','Compare',rows,r=>{
@@ -551,7 +559,7 @@ const runs = (() => {
      const on=chosen.has(a.id)
      return `<button class="dose" data-id="${a.id}" aria-pressed="${on}" style="--dose:${on?color(chosen.get(a.id)):'var(--ink)'}"><span>${a.worm.dose}</span><b>${pct(a.worm.pair)}</b></button>`
     }).join('')
-    return `<div class="doseStrip">${active.length>1?`<strong>${s}</strong>`:''}${buttons}${doses.length>1?`<button data-action="doses" data-id="${doses[0].id}">${r.variant&&r.worm.kind!=='Drug'?'Show all':'All doses'}</button>`:''}</div>`
+    return `<div class="doseStrip">${active.length>1?`<strong>${s}</strong>`:''}${buttons}${doses.length>1?`<button data-action="doses" data-id="${doses[0].id}">${r.variant&&(r.strainSet||r.worm.kind!=='Drug')?'Show all':'All doses'}</button>`:''}</div>`
    }).join('')
    return `<div class="doses"><div class="doseHeader">${label?`<b>${label}</b>`:''}${strainPicker}<small>Median change vs. control</small></div>${strips}</div>`
   }).join('')
@@ -581,7 +589,7 @@ const runs = (() => {
   const sexKey=worm?'w':mode.length===1?mode:rankSex
   const group=worm?0:quart
   if(!worm){
-   $('#rankSex').hidden=!ranked||flies
+   $('#rankSex').hidden=!ranked
    $('#rankSex').disabled=mode.length===1
    $('#rankSex').value=sexKey
    $('#sortBasis').hidden=!ranked
@@ -683,7 +691,7 @@ const runs = (() => {
   }
   if(animal){
    const pooled=selected.length>0&&selected.every(r=>r.arms.p)
-   $('#sexViews').hidden=flies||(pooled&&mode==='both')
+   $('#sexViews').hidden=pooled&&mode==='both'
    $('.controlKey').hidden=selected.every(r=>r.observed)
   }
   const eligible=mode==='f'&&!quart&&chosen.has('sema')&&chosen.size>1&&selected.every(r=>
@@ -711,6 +719,7 @@ const runs = (() => {
    if(lines.some(l=>l.run.observed))notes.push('Observational curves have no assigned treatment or control.')
    if(lines.some(l=>l.arm.approx))notes.push('Curves traced from figures. Dots mark published medians.')
    if(model==='macaques')notes.push('Arrows show approximate average starts. Follow-up was incomplete.')
+   if(flies&&lines.some(l=>l.run.id==='fly-met-43'))notes.push('The median was reached before day 43. Compare survival after the diet switch to assess the late intervention.')
    if(flies&&lines.some(l=>l.run.genes))notes.push('Drugs were added to food two days after adult emergence.')
   }else if(lines.some(l=>!l.run.itp)){
    const studies=[...new Set(lines.map(l=>l.run.studyNote).filter(Boolean))]
@@ -719,8 +728,8 @@ const runs = (() => {
    if(!studies.length||lines.some(l=>!l.run.studyNote))notes.push(aligned?'Survival starts at day 600. ITP start ages use 30.44 days per month. The strains differ.':'Curves begin at study entry. Strains and entry ages can differ. Compare each run with its own control.')
    if(lines.some(l=>l.run.id==='sema'))notes.push('<a href="#outside">Check the saline controls ↗</a>')
   }
-  if(!worm&&!animal&&lines.some(l=>l.run.author)){
-   notes.push('Curves are figure estimates. ≈ marks an estimated median or gain.')
+  if(!worm&&!animal&&lines.some(l=>l.run.author&&l.arm.approx)){
+   notes.push((lines.every(l=>l.arm.approx)?'Curves':'Some curves')+' are figure estimates.'+(lines.some(l=>l.arm.approx&&!l.arm.reported)?' ≈ marks an estimated median or gain.':''))
   }
   if(quart){
    if(lines.some(l=>l.run.itp))notes.push('ITP mice ate freely. Weight ranks are relative to each arm and site among six-month survivors. Sites count equally.')
@@ -795,7 +804,7 @@ const runs = (() => {
     return `<tr data-trace="${i}"><td><div class="traceTitle"><i style="color:${l.ink}" class="${l.s==='p'?'dots':dashed(l)?'dashes':''}"></i><div>
      ${title} <span class="refCode">${l.ref}</span><small>${l.run?source(l.run)+' · ':''}${l.info}</small></div>${multi&&l.run?`<button class="dropRun" data-drop="${l.run.id}" aria-label="Remove ${l.run.title} from all views" title="Remove run">×</button>`:''}</div></td>
      <td>${worm?l.labs||'—':l.sexUnknown?'Unspecified':seriesName(l.s)}</td><td>${l.arm.n}</td>${quart?`<td>${l.arm.g}</td>`:''}
-     <td><b>${l.arm.approx&&!l.arm.reported?'≈':''}${years?l.arm.m.toFixed(2):flies?Number(l.arm.m.toFixed(1)):Math.round(l.arm.m)} ${years?'yr':'d'}</b></td>
+     <td><b>${l.arm.approx&&!l.arm.reported?'≈':''}${years?l.arm.m.toFixed(2):flies?Number(l.arm.m.toFixed(1)):l.arm.m} ${years?'yr':'d'}</b></td>
      <td>${l.run?.observed?'—':l.run?`${l.arm.approx&&!l.arm.reported?'≈'+sign(gain(l.pair),0)+'%':pct(l.pair)}<small>${l.arm.approx&&!l.arm.reported?'≈':''}${years?sign(l.arm.m-l.pair[0].m,2)+' yr':flies?sign(l.arm.m-l.pair[0].m,1)+' days':delta(l.pair)}</small>`:'—'}</td>
      <td id="val${i}"></td></tr>`
    }).join('')+'</tbody></table>'
@@ -901,7 +910,7 @@ const runs = (() => {
     tip.style.right=x(day)>w/2?'auto':'5%'
     tip.innerHTML=`<b>${years?'Age':'Day'} ${day} · surviving</b>`+lines.map(l=>{
      const value=values[l.index]
-     let short=l.run?.studyNote?l.run.variant:animal&&l.run?l.run.variant:l.ref
+     let short=l.run?.studyNote?(l.run.variant||l.run.regimen):animal&&l.run?l.run.variant:l.ref
      if(l.run?.itp)short=isMix(l.r)?l.r.start+' mo':l.info.replace(' · start ',' · ')
      return `<div><i class="${l.s==='p'?'dots':dashed(l)?'dashes':''}" style="color:${l.ink}"></i><span>${l.title} · ${short} · ${worm?l.info:l.sexUnknown?'sex unspecified':l.s==='p'?'pooled':l.s.toUpperCase()}</span><b>${value==null?'–':l.arm.approx?'≈'+Math.round(value/1000)+'%':(value/1000).toFixed(1)+'%'}</b></div>`
     }).join('')

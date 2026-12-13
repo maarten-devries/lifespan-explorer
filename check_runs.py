@@ -54,7 +54,7 @@ with sync_playwright() as p:
  count('#examples,#weightMetric,#picked,#studyNotes',0)
  count('#sexViews button',2)
  count('#sexViews button[aria-pressed=true]',2)
- count('#runlist input',73)
+ count('#runlist input',83)
  count('#runlist input[type=checkbox]',0)
  count('#runlist input:checked',1)
  paths(4)
@@ -62,7 +62,7 @@ with sync_playwright() as p:
  assert '9 mo' in t.inner_text('#runGraph')
  draw('single.png')
  titles=t.locator('#runlist strong').all_text_contents()
- assert len(titles)==len(set(titles))==73
+ assert len(titles)==len(set(titles))==83
  def mouse_row(name):
   t.locator('#runlist label').filter(has=t.get_by_text(name,exact=True)).click()
  def option(field,text):
@@ -118,7 +118,7 @@ with sync_playwright() as p:
  assert '16 mo' in t.inner_text('#runGraph')
  t.click('[data-field=start][data-schedule="2017-RaAc_9"]')
  t.click('#multiRuns')
- count('#runlist input[type=checkbox]',73)
+ count('#runlist input[type=checkbox]',83)
  t.click('[data-schedule="2017-RaAc_16"]')
  count('.treatmentStart',2)
  count('#runlist input:checked',1)
@@ -202,7 +202,7 @@ with sync_playwright() as p:
  t.click('#wormView')
  t.wait_for_selector('#wormType')
  paths(2)
- count('#runlist input',34)
+ count('#runlist input',36)
  count('#studyNotes,#picked,#noteTopic',0)
  assert t.input_value('#sourceFilter')=='C. elegans'
  count('#runlist input[type=checkbox]',0)
@@ -210,7 +210,7 @@ with sync_playwright() as p:
  count('#sexViews:visible',0)
  assert 'Day 60' in t.inner_text('#readings') and 'Inherited' in t.inner_text('#runGraph')
  assert '5.54' in t.inner_text('#runNotes')
- for val,n in [('mutant',8),('library',8),('drug',24),('citp',22),('all',34)]:
+ for val,n in [('mutant',8),('library',10),('drug',26),('citp',22),('all',36)]:
   t.select_option('#wormType',val)
   count('#runlist input',n)
  count('nav,.wormNav',0)
@@ -220,7 +220,7 @@ with sync_playwright() as p:
  assert t.locator('#runlist input').first.input_value()=='mg44'
  t.select_option('#wormSort','gain')
  draw('worms.png')
- for sp,n in [('C. elegans',34),('C. tropicalis',12),('C. briggsae',22),('all',68)]:
+ for sp,n in [('C. elegans',36),('C. tropicalis',12),('C. briggsae',22),('all',70)]:
   t.select_option('#sourceFilter',sp)
   count('#runlist input',n)
  t.select_option('#sourceFilter','C. elegans')
@@ -296,7 +296,7 @@ with sync_playwright() as p:
  t.click('#clearRuns')
  paths(0)
  t.select_option('#sourceFilter','other')
- count('#runlist input',12)
+ count('#runlist input',23)
  t.fill('#runSearch','sema')
  count('#runlist input',1)
  t.locator('#runlist input').check()
@@ -325,10 +325,10 @@ with sync_playwright() as p:
    chooseAll('#runlist input:not(:checked)')
    chooseAll('[data-schedule][aria-pressed=false]')
  }""")
- count('#runlist input:checked',73)
- count('#readings tbody tr .dropRun',210+extra)
- count('#feedingContext [data-mass]',12+extra)
- count('#feedingContext .studyplot',15+extra)
+ count('#runlist input:checked',83)
+ count('#readings tbody tr .dropRun',229+extra)
+ count('#feedingContext [data-mass]',15+extra)
+ count('#feedingContext .studyplot',21+extra)
  assert 'different cohort' in t.inner_text('#feedingContext')
  assert not t.evaluate("""()=>/NaN|undefined/.test(document.querySelector('#runGraph').innerHTML+document.querySelector('#readings').innerText)""")
  t.select_option('#runWeight','1')
@@ -350,5 +350,5 @@ with sync_playwright() as p:
    t.click('#finishRuns')
    count('#runlist label:visible',0)
  assert not errors,errors
- print('Passed all four sex views, shared controls, 4 quartiles, day 600, 114 public mouse schedules, 269 worm comparisons, 10 widths.')
+ print('Passed all four sex views, shared controls, 4 quartiles, day 600, 126 public mouse schedules, 274 worm comparisons, 10 widths.')
  b.close()

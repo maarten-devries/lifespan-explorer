@@ -179,6 +179,13 @@ function feedingContext(lines){
    const caption=described.has(run.context)?'':`<p><b>${title}</b> · ${run.context}</p>`
    described.add(run.context)
    const mass=run.mass?curves.filter(l=>run.mass[l.s]).map(l=>{
+    if(['dietMonths','recordDays'].includes(run.massUnit)){
+     const monthly=run.massUnit==='dietMonths'
+     const ticks=monthly?[1,6,12,18,24,30]:[0,200,400,600,800,1050]
+     return `<figure><figcaption>${l.s==='m'?'Male':'Female'} · ${monthly?'Months on diet':'Age in days'}</figcaption>
+      <div class="tracekey">${seriesTag(l.r.control,0)}${seriesTag(text,1)}</div>
+      ${plotStudy(run.mass[l.s],ticks,[10,20,30,40,50,60],true,false,monthly?'Month':'Day')}</figure>`
+    }
     if(run.massUnit==='weeks'){
      return `<figure><figcaption>Weight relative to week 6 · Age in weeks</figcaption>
        <div class="tracekey">${seriesTag('No doxycycline',0)}${seriesTag(text,1)}</div>
@@ -192,7 +199,7 @@ function feedingContext(lines){
    }).join(''):''
    items.push(`<div>${caption}
      ${mass?`<details data-mass="${run.id}"><summary>${text} · Mean body weight over time</summary><div class="massPlots">${mass}</div>
-     <small>Approximate group means read from the figure. ${run.massNote||'Individual weights cannot be linked to these survival curves.'}</small></details>`:''}</div>`)
+     <small>${['dietMonths','recordDays'].includes(run.massUnit)?'':'Approximate group means read from the figure. '}${run.massNote||'Individual weights cannot be linked to these survival curves.'}</small></details>`:''}</div>`)
    continue
   }
   const intro=`<b>${title}</b> · ${diets[run.id]}`

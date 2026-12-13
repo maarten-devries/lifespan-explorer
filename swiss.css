@@ -99,7 +99,7 @@ input:focus-visible,select:focus-visible,button:focus-visible {outline:2px solid
 .runhead {flex-wrap:wrap}
 .runpage [hidden]{display:none!important}
 #species button{white-space:nowrap}
-.flies .runsettings,.dogs .runsettings:has(#sexViews[hidden]){display:none}
+.dogs .runsettings:has(#sexViews[hidden]){display:none}
 .geneIndex{margin-top:18px;padding:14px 0;border-top:2px solid;line-height:1.45}
 .geneIndex summary{font-weight:650;font-size:17px;cursor:pointer}
 .geneIndex>a{display:grid;grid-template-columns:34% 1fr;border-top:1px solid var(--line);padding:8px 0;text-decoration:none}

@@ -57,3 +57,51 @@ bubr1-3,mouse,Senescent cell clearance,2011 · ATTAC-3,unspecified,ATTAC-3 · Un
 bubr1-3,mouse,Senescent cell clearance,2011 · ATTAC-3,unspecified,intervention,25,262,figure estimate,figure estimate,https://static-content.springer.com/esm/art%3A10.1038%2Fnature10600/MediaObjects/41586_2011_BFnature10600_MOESM82_ESM.pdf#page=5
 bubr1-5,mouse,Senescent cell clearance,2011 · ATTAC-5,unspecified,ATTAC-5 · Untreated,18,233,figure estimate,figure estimate,https://static-content.springer.com/esm/art%3A10.1038%2Fnature10600/MediaObjects/41586_2011_BFnature10600_MOESM82_ESM.pdf#page=5
 bubr1-5,mouse,Senescent cell clearance,2011 · ATTAC-5,unspecified,intervention,36,232,figure estimate,figure estimate,https://static-content.springer.com/esm/art%3A10.1038%2Fnature10600/MediaObjects/41586_2011_BFnature10600_MOESM82_ESM.pdf#page=5
+valine,mouse,Valine restriction,67% less valine,male,Control diet,37,777,individual outcomes,figure label,https://www.nature.com/articles/s43587-026-01169-0#Fig6
+valine,mouse,Valine restriction,67% less valine,male,intervention,37,959,individual outcomes,figure label,https://www.nature.com/articles/s43587-026-01169-0#Fig6
+valine,mouse,Valine restriction,67% less valine,female,Control diet,37,842,individual outcomes,figure label,https://www.nature.com/articles/s43587-026-01169-0#Fig6
+valine,mouse,Valine restriction,67% less valine,female,intervention,37,850,individual outcomes,figure label,https://www.nature.com/articles/s43587-026-01169-0#Fig6
+vanadyl,mouse,Vanadyl sulfate,3 months,male,Vehicle,20,886.5,individual outcomes,article text,https://www.nature.com/articles/s43587-026-01253-5#Fig1
+vanadyl,mouse,Vanadyl sulfate,3 months,male,intervention,19,952,individual outcomes,article text,https://www.nature.com/articles/s43587-026-01253-5#Fig1
+ginkgolide,mouse,Ginkgolide B,Oral,female,Vehicle,35,834,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-024-00802-0#Fig8
+ginkgolide,mouse,Ginkgolide B,Oral,female,intervention,35,905,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-024-00802-0#Fig8
+srsf1,mouse,SRSF1 induction,Induction,female,GFP,9,778,individual outcomes,article text,https://www.nature.com/articles/s43587-026-01234-8#Fig6
+srsf1,mouse,SRSF1 induction,Induction,female,intervention,10,886,individual outcomes,article text,https://www.nature.com/articles/s43587-026-01234-8#Fig6
+sage,mouse,Salvia haenkei extract,HK,pooled,Untreated,37,852,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-024-00663-7#Fig1
+sage,mouse,Salvia haenkei extract,HK,pooled,intervention,48,982,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-024-00663-7#Fig1
+young-sev,mouse,Young plasma vesicles,Weekly,male,PBS,9,950,individual outcomes,published table,https://www.nature.com/articles/s43587-024-00612-4#Fig1
+young-sev,mouse,Young plasma vesicles,Weekly,male,intervention,8,1065,individual outcomes,published table,https://www.nature.com/articles/s43587-024-00612-4#Fig1
+alpelisib,mouse,Alpelisib,PI3K inhibitor,male,Vehicle,76,871,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00349-y#Fig1
+alpelisib,mouse,Alpelisib,PI3K inhibitor,male,intervention,76,957,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00349-y#Fig1
+alpelisib,mouse,Alpelisib,PI3K inhibitor,female,Vehicle,87,876,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00349-y#Fig1
+alpelisib,mouse,Alpelisib,PI3K inhibitor,female,intervention,84,969,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-022-00349-y#Fig1
+trf8,mouse,Time-restricted feeding,8 h nightly,male,Ad libitum,99,818,figure estimate,published table,https://www.nature.com/articles/s43587-026-01129-8#Fig5
+trf8,mouse,Time-restricted feeding,8 h nightly,male,intervention,73,916,figure estimate,published table,https://www.nature.com/articles/s43587-026-01129-8#Fig5
+trf8,mouse,Time-restricted feeding,8 h nightly,female,Ad libitum,99,694,figure estimate,published table,https://www.nature.com/articles/s43587-026-01129-8#Fig5
+trf8,mouse,Time-restricted feeding,8 h nightly,female,intervention,72,729,figure estimate,published table,https://www.nature.com/articles/s43587-026-01129-8#Fig5
+trf12,mouse,Time-restricted feeding,12 h nightly,male,Ad libitum,99,818,figure estimate,published table,https://www.nature.com/articles/s43587-026-01129-8#Fig5
+trf12,mouse,Time-restricted feeding,12 h nightly,male,intervention,78,838.5,figure estimate,published table,https://www.nature.com/articles/s43587-026-01129-8#Fig5
+trf12,mouse,Time-restricted feeding,12 h nightly,female,Ad libitum,99,694,figure estimate,published table,https://www.nature.com/articles/s43587-026-01129-8#Fig5
+trf12,mouse,Time-restricted feeding,12 h nightly,female,intervention,72,714.5,figure estimate,published table,https://www.nature.com/articles/s43587-026-01129-8#Fig5
+gk-combo,mouse,Trametinib + rapamycin,1.44 + 42 ppm,male,Control chow,121,721,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-combo,mouse,Trametinib + rapamycin,1.44 + 42 ppm,male,intervention,120,920,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-combo,mouse,Trametinib + rapamycin,1.44 + 42 ppm,female,Control chow,100,815,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-combo,mouse,Trametinib + rapamycin,1.44 + 42 ppm,female,intervention,98,1099,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-tram,mouse,Trametinib,1.44 ppm,male,Control chow,121,721,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-tram,mouse,Trametinib,1.44 ppm,male,intervention,121,796,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-tram,mouse,Trametinib,1.44 ppm,female,Control chow,100,815,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-tram,mouse,Trametinib,1.44 ppm,female,intervention,98,870,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-rapa,mouse,Rapamycin,42 ppm,male,Control chow,121,721,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-rapa,mouse,Rapamycin,42 ppm,male,intervention,120,843,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-rapa,mouse,Rapamycin,42 ppm,female,Control chow,100,815,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+gk-rapa,mouse,Rapamycin,42 ppm,female,intervention,98,956,figure estimate,figure estimate,https://www.nature.com/articles/s43587-025-00876-4#Fig2
+mic-n2,C. elegans,MIC,N2 · 20 °C,,DMSO,200,16,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-023-00524-9#Fig4
+mic-n2,C. elegans,MIC,N2 · 20 °C,,intervention,191,21,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-023-00524-9#Fig4
+mic-daf-12,C. elegans,MIC,daf-12 knockout,,DMSO · daf-12,150,10,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-023-00524-9#Fig4
+mic-daf-12,C. elegans,MIC,daf-12 knockout,,intervention,201,10,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-023-00524-9#Fig4
+mic-hlh-30,C. elegans,MIC,hlh-30 knockout,,DMSO · hlh-30,198,12,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-023-00524-9#Fig4
+mic-hlh-30,C. elegans,MIC,hlh-30 knockout,,intervention,196,12,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-023-00524-9#Fig4
+odor-n2,C. elegans,1-Undecene,N2,,Unexposed N2,130,24,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-023-00467-1#Fig4
+odor-n2,C. elegans,1-Undecene,N2,,intervention,124,24,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-023-00467-1#Fig4
+odor-xbp-1,C. elegans,1-Undecene,xbp-1,,Unexposed xbp-1,119,19,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-023-00467-1#Fig4
+odor-xbp-1,C. elegans,1-Undecene,xbp-1,,intervention,109,22,individual outcomes,individual outcomes,https://www.nature.com/articles/s43587-023-00467-1#Fig4

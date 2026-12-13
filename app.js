@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), main=$('#main'), dialog=$('#detail')
 const paper='https://www.biorxiv.org/content/10.64898/2026.11.10.765234v1', c22='https://pmc.ncbi.nlm.nih.gov/articles/PMC13356140/', pearson='https://pmc.ncbi.nlm.nih.gov/articles/PMC2538685/#F4', dr='https://www.nature.com/articles/s41586-024-08026-3'
-const names=['Lightest quarter','Second quarter','Third quarter','Heaviest quarter'], sign=(n,k=1)=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(k), gain=([c,t])=>100*(t.m/c.m-1), pct=p=>sign(gain(p))+'%', delta=([c,t])=>sign(t.m-c.m,0)+' days'
+const names=['Lightest quarter','Second quarter','Third quarter','Heaviest quarter'], sign=(n,k=1)=>(n>0?'+':n<0?'−':'')+Math.abs(n).toFixed(k), gain=([c,t])=>100*(t.m/c.m-1), pct=p=>sign(gain(p))+'%', delta=([c,t])=>sign(t.m-c.m,Number.isInteger(t.m-c.m)?0:1)+' days'
 const legend=(food=false)=>'<div class="legend"><span class="c">'+(food?'Free feeding':'Control')+'</span><span class="t">'+(food?'Calorie restriction':'Treated')+'</span></div>'
 const cite='<a href="'+paper+'">Bouvet &amp; Partridge, preprint ↗</a>'
 const chart=(pair,compact=false,start=0,food=false)=>{

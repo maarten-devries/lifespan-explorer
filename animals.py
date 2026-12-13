@@ -1,5 +1,6 @@
 """Build animal runs. Pass a directory containing SurvivalData.csv and pnas.1913212116.sd01.xlsx."""
-import csv, json, sys
+import csv, json, sys, hashlib
+from urllib.request import urlretrieve
 from pathlib import Path
 from collections import defaultdict, Counter
 from bisect import bisect_left
@@ -142,6 +143,35 @@ for sheet in [w.worksheets[i] for i in [5,9,6,7,8,2,3,4]]:
     else:
         for k,curve in curves.items():
             if k!=1:fly(rows[0][k],name.split('. ')[0] if name.startswith('E') else name,curves[1],curve)
+# Wei et al., Fig. 1e,g,j,l. Counts at five-day intervals from three
+# replicate groups per sex. Zero-filled tails only after an observed zero.
+mr=base/'24_674-3.xlsx'
+if not mr.exists():
+    urlretrieve('https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-024-00674-4/MediaObjects/43587_2024_674_MOESM3_ESM.xlsx',mr)
+assert hashlib.sha256(mr.read_bytes()).hexdigest()=='3268c25eaa3e1c576789553f3b586d490950dd30b57cce14ce78a77e0dd34a45'
+sheets=openpyxl.load_workbook(mr,read_only=True,data_only=True).worksheets
+
+def fly_counts(rows,first,col):
+    reps=[]
+    for row in rows[first:first+3]:
+        vals=list(row[col:col+19])
+        assert vals[0]==50 and 0 in vals and all(v in (0,None) for v in vals[vals.index(0):])
+        reps.append([v or 0 for v in vals])
+    p=[]
+    for j,counts in enumerate(zip(*reps)):
+        p.extend([j*5,round(sum(counts)*100000/150)])
+        if not sum(counts):break
+    return dict(n=150,p=p,m=next(t for t,y in zip(p[::2],p[1::2]) if y<=50000))
+
+for sheet,col,first,start in [(2,3,[2,20],0),(4,2,[1,17],43)]:
+    rows=list(sheets[sheet].values)
+    arms={s:arm(fly_counts(rows,i,col),fly_counts(rows,i+3,col),'Full methionine') for s,i in zip('mf',first)}
+    runs.append(dict(model='flies',title='Methionine restriction',variant=f'Day {start}',id=f'fly-met-{start}',
+        info=f'10% of control methionine · day {start}',author='Wei et al. · 2024',arms=arms,
+        context='A chemically defined diet supplied 10% of control methionine. Each arm pools three groups of 50 flies per sex. Medians use the first five-day count at or below half alive.',
+        marker=[start,f'{start} d'],search='Nature Aging Drosophila diet amino acids MR one-carbon metabolism',
+        link='https://www.nature.com/articles/s43587-024-00674-4#Fig1'))
+
 for r in runs:
     for a in r['arms'].values():
         for v in filter(None,a['full']):
